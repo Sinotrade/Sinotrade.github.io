@@ -893,6 +893,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#us-stocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      U.S. Stocks
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2382,6 +2391,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#us-stocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      U.S. Stocks
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2557,6 +2575,7 @@ region:        market region, defaults to TW
 <span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">sj</span><span class="o">.</span><span class="n">SecurityType</span><span class="o">.</span><span class="n">Option</span><span class="p">)</span>    <span class="c1"># options</span>
 <span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">sj</span><span class="o">.</span><span class="n">SecurityType</span><span class="o">.</span><span class="n">Index</span><span class="p">)</span>     <span class="c1"># indices</span>
 <span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">sj</span><span class="o">.</span><span class="n">SecurityType</span><span class="o">.</span><span class="n">Warrant</span><span class="p">)</span>   <span class="c1"># warrants</span>
+<span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">sj</span><span class="o">.</span><span class="n">SecurityType</span><span class="o">.</span><span class="n">Stock</span><span class="p">,</span> <span class="s2">&quot;US&quot;</span><span class="p">)</span>     <span class="c1"># U.S. stocks</span>
 </code></pre></div>
 </div>
 <div class="admonition done">
@@ -2566,6 +2585,7 @@ region:        market region, defaults to TW
 <span class="p">[</span><span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;OPT&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;TAIFEX&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;TGO14900H6&#39;</span><span class="p">),</span> <span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;OPT&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;TAIFEX&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;TGO14900T6&#39;</span><span class="p">),</span> <span class="o">...</span><span class="p">]</span>
 <span class="p">[</span><span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;IND&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;OTC&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;EMP88&#39;</span><span class="p">),</span> <span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;IND&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;OTC&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;GTCI&#39;</span><span class="p">),</span> <span class="o">...</span><span class="p">]</span>
 <span class="p">[</span><span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;WRT&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;TSE&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;03007T&#39;</span><span class="p">),</span> <span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;WRT&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;TSE&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;030103&#39;</span><span class="p">),</span> <span class="o">...</span><span class="p">]</span>
+<span class="p">[</span><span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;STK&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;US&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;NYSE&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;A&#39;</span><span class="p">),</span> <span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;STK&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;US&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;NYSE&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;AA&#39;</span><span class="p">),</span> <span class="o">...</span><span class="p">]</span>
 </code></pre></div>
 </div>
 </div>
@@ -3399,6 +3419,54 @@ region:       market region, defaults to TW
 </div>
 </div>
 </div>
+<h3 id="us-stocks">U.S. Stocks<a class="headerlink" href="#us-stocks" title="Permanent link">&para;</a></h3>
+<p>Query by u.s. stock code, then get the details:</p>
+<div class="codehilite"><pre><span></span><code><span class="o">!!!</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="s2">&quot;In&quot;</span>
+<span class="w">    </span><span class="n n-Quoted">`</span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">python</span>
+<span class="n n-Quoted">    c = api.contracts.get(&quot;AAPL&quot;, &quot;US&quot;)</span>
+<span class="n n-Quoted">    api.contracts.info(c)</span>
+<span class="n n-Quoted">    </span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">`</span>
+
+<span class="o">!!!</span><span class="w"> </span><span class="n">done</span><span class="w"> </span><span class="s2">&quot;Out&quot;</span>
+<span class="w">    </span><span class="n n-Quoted">`</span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">python</span>
+<span class="n n-Quoted">    UsStockInfo(</span>
+<span class="n n-Quoted">        code=&#39;AAPL&#39;, </span>
+<span class="n n-Quoted">        exchange=&#39;NASDAQ&#39;, </span>
+<span class="n n-Quoted">        exchange_mic=&lt;ExchangeMic.XNGS: &#39;XNGS&#39;&gt;, </span>
+<span class="n n-Quoted">        name=&#39;Apple Inc.&#39;, </span>
+<span class="n n-Quoted">        short_name=&#39;Apple&#39;, </span>
+<span class="n n-Quoted">        instrument_type=&lt;InstrumentType.CS: &#39;CS&#39;&gt;, </span>
+<span class="n n-Quoted">        currency=&lt;Currency.USD: &#39;USD&#39;&gt;, </span>
+<span class="n n-Quoted">        reference=351.19, </span>
+<span class="n n-Quoted">        reference_date=datetime.date(2026, 12, 1), </span>
+<span class="n n-Quoted">        trading_suspended=False, </span>
+<span class="n n-Quoted">        industry_l1=&lt;IndustryL1.Technology: 55&gt;, </span>
+<span class="n n-Quoted">        industry_l2=&lt;IndustryL2.Hardware: 5515&gt;, </span>
+<span class="n n-Quoted">        classification_source=&lt;ClassificationSource.Direct: &#39;direct&#39;&gt;, </span>
+<span class="n n-Quoted">        update_date=datetime.date(2026, 12, 2)),</span>
+<span class="n n-Quoted">    </span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">`</span>
+
+<span class="o">!!!</span><span class="w"> </span><span class="n">example</span><span class="w"> </span><span class="s2">&quot;UsStockInfo&quot;</span>
+<span class="w">    </span><span class="n n-Quoted">`</span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">python</span>
+<span class="n n-Quoted">    code (str):                                     product code</span>
+<span class="n n-Quoted">    exchange (str):                                 exchange</span>
+<span class="n n-Quoted">    exchange_mic (ExchangeMic):                     Mic Code</span>
+<span class="n n-Quoted">    name (str):                                     product name</span>
+<span class="n n-Quoted">    short_name (str):                               product short name</span>
+<span class="n n-Quoted">    instrument_type (InstrumentType):               instrument type</span>
+<span class="n n-Quoted">    currency (Currency):                            currency</span>
+<span class="n n-Quoted">    reference (float):                              reference</span>
+<span class="n n-Quoted">    reference_date (datetime):                      reference date</span>
+<span class="n n-Quoted">    trading_suspended (bool):                       trading suspended</span>
+<span class="n n-Quoted">    industry_l1 (IndustryL1):                       industry level 1</span>
+<span class="n n-Quoted">    industry_l2 (IndustryL2):                       industry level 2</span>
+<span class="n n-Quoted">    classification_source (ClassificationSource):   classification source</span>
+<span class="n n-Quoted">    update_date (date):                             update date</span>
+<span class="n n-Quoted">    </span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">`</span>
+
+<span class="w">    </span><span class="o">-</span><span class="w"> </span><span class="k">In</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">Python</span><span class="w"> </span><span class="n">SDK</span><span class="w"> </span><span class="n">object</span><span class="w"> </span><span class="n">repr</span><span class="p">,</span><span class="w"> </span><span class="k">fields</span><span class="w"> </span><span class="n">whose</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n n-Quoted">`None`</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">omitted</span><span class="p">.</span>
+</code></pre></div>
+
 <h2 id="combo">Combo Contracts<a class="headerlink" href="#combo" title="Permanent link">&para;</a></h2>
 <p>TAIFEX offers <strong>combination orders</strong>, which bundle two futures/options contracts into a single order traded as one, such as futures time spreads and option straddles; see the TAIFEX <a href="https://www.taifex.com.tw/cht/4/oamIntroduction">order types introduction</a> for the definitions and rules of each type. In Shioaji the combination to trade is represented by a <strong>combo contract (<code>ComboContract</code>)</strong>; the same contract works for both <a href="../order/Combo/">combo orders</a> and <a href="../market_data/streaming/combo/">combo market data</a> (streaming, snapshots, historical data).</p>
 <p>Put the two products' contract objects (<code>Contract</code>) into <code>legs</code> of <code>api.contracts.combo()</code> to build a combo contract; the products you pick and their order inside <code>legs</code> determine the <strong>combo type</strong>, with the order defined by TAIFEX and not reversible:</p>

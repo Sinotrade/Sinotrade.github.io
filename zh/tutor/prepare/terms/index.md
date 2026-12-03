@@ -379,6 +379,8 @@ Attention
 
 [期貨 API 簽署中心](https://www.sinotrade.com.tw/newweb/signCenter/F_openApi/)
 
+[複委託 API 簽署中心](https://www.sinotrade.com.tw/newweb/signCenter/H_openApi/)
+
 說明
 
 若您僅需使用 shioaji，完成 **簽署** 與 **python 測試** 即可，`T4 測試` 不需要完成。

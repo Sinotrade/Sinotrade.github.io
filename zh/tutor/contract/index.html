@@ -893,6 +893,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      美國證券
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -909,7 +918,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_17" class="md-nav__link">
     <span class="md-ellipsis">
       範例
     </span>
@@ -918,7 +927,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_17" class="md-nav__link">
+  <a href="#_18" class="md-nav__link">
     <span class="md-ellipsis">
       列舉期貨組合
     </span>
@@ -932,7 +941,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_18" class="md-nav__link">
+  <a href="#_19" class="md-nav__link">
     <span class="md-ellipsis">
       最小跳動單位
     </span>
@@ -941,7 +950,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_19" class="md-nav__link">
+  <a href="#_20" class="md-nav__link">
     <span class="md-ellipsis">
       相容性
     </span>
@@ -2382,6 +2391,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      美國證券
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2398,7 +2416,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_17" class="md-nav__link">
     <span class="md-ellipsis">
       範例
     </span>
@@ -2407,7 +2425,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_17" class="md-nav__link">
+  <a href="#_18" class="md-nav__link">
     <span class="md-ellipsis">
       列舉期貨組合
     </span>
@@ -2421,7 +2439,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_18" class="md-nav__link">
+  <a href="#_19" class="md-nav__link">
     <span class="md-ellipsis">
       最小跳動單位
     </span>
@@ -2430,7 +2448,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_19" class="md-nav__link">
+  <a href="#_20" class="md-nav__link">
     <span class="md-ellipsis">
       相容性
     </span>
@@ -2558,6 +2576,7 @@ region:        市場別，預設 TW
 <span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">sj</span><span class="o">.</span><span class="n">SecurityType</span><span class="o">.</span><span class="n">Option</span><span class="p">)</span>    <span class="c1"># 選擇權</span>
 <span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">sj</span><span class="o">.</span><span class="n">SecurityType</span><span class="o">.</span><span class="n">Index</span><span class="p">)</span>     <span class="c1"># 指數</span>
 <span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">sj</span><span class="o">.</span><span class="n">SecurityType</span><span class="o">.</span><span class="n">Warrant</span><span class="p">)</span>   <span class="c1"># 權證</span>
+<span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">sj</span><span class="o">.</span><span class="n">SecurityType</span><span class="o">.</span><span class="n">Stock</span><span class="p">,</span> <span class="s2">&quot;US&quot;</span><span class="p">)</span>     <span class="c1"># 美國證券</span>
 </code></pre></div>
 </div>
 <div class="admonition done">
@@ -2567,6 +2586,7 @@ region:        市場別，預設 TW
 <span class="p">[</span><span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;OPT&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;TAIFEX&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;TGO14900H6&#39;</span><span class="p">),</span> <span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;OPT&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;TAIFEX&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;TGO14900T6&#39;</span><span class="p">),</span> <span class="o">...</span><span class="p">]</span>
 <span class="p">[</span><span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;IND&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;OTC&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;EMP88&#39;</span><span class="p">),</span> <span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;IND&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;OTC&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;GTCI&#39;</span><span class="p">),</span> <span class="o">...</span><span class="p">]</span>
 <span class="p">[</span><span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;WRT&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;TSE&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;03007T&#39;</span><span class="p">),</span> <span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;WRT&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;TW&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;TSE&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;030103&#39;</span><span class="p">),</span> <span class="o">...</span><span class="p">]</span>
+<span class="p">[</span><span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;STK&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;US&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;NYSE&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;A&#39;</span><span class="p">),</span> <span class="n">Contract</span><span class="p">(</span><span class="n">security_type</span><span class="o">=</span><span class="s1">&#39;STK&#39;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s1">&#39;US&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;NYSE&#39;</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="s1">&#39;AA&#39;</span><span class="p">),</span> <span class="o">...</span><span class="p">]</span>
 </code></pre></div>
 </div>
 </div>
@@ -3400,6 +3420,54 @@ region:       市場別，預設 TW
 </div>
 </div>
 </div>
+<h3 id="_16">美國證券<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<p>以美國證券代碼查詢，再取得詳細資訊：</p>
+<div class="codehilite"><pre><span></span><code><span class="o">!!!</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="s2">&quot;In&quot;</span>
+<span class="w">    </span><span class="n n-Quoted">`</span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">python</span>
+<span class="n n-Quoted">    c = api.contracts.get(&quot;AAPL&quot;, &quot;US&quot;)</span>
+<span class="n n-Quoted">    api.contracts.info(c)</span>
+<span class="n n-Quoted">    </span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">`</span>
+
+<span class="o">!!!</span><span class="w"> </span><span class="n">done</span><span class="w"> </span><span class="s2">&quot;Out&quot;</span>
+<span class="w">    </span><span class="n n-Quoted">`</span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">python</span>
+<span class="n n-Quoted">    UsStockInfo(</span>
+<span class="n n-Quoted">        code=&#39;AAPL&#39;, </span>
+<span class="n n-Quoted">        exchange=&#39;NASDAQ&#39;, </span>
+<span class="n n-Quoted">        exchange_mic=&lt;ExchangeMic.XNGS: &#39;XNGS&#39;&gt;, </span>
+<span class="n n-Quoted">        name=&#39;Apple Inc.&#39;, </span>
+<span class="n n-Quoted">        short_name=&#39;Apple&#39;, </span>
+<span class="n n-Quoted">        instrument_type=&lt;InstrumentType.CS: &#39;CS&#39;&gt;, </span>
+<span class="n n-Quoted">        currency=&lt;Currency.USD: &#39;USD&#39;&gt;, </span>
+<span class="n n-Quoted">        reference=351.19, </span>
+<span class="n n-Quoted">        reference_date=datetime.date(2026, 12, 1), </span>
+<span class="n n-Quoted">        trading_suspended=False, </span>
+<span class="n n-Quoted">        industry_l1=&lt;IndustryL1.Technology: 55&gt;, </span>
+<span class="n n-Quoted">        industry_l2=&lt;IndustryL2.Hardware: 5515&gt;, </span>
+<span class="n n-Quoted">        classification_source=&lt;ClassificationSource.Direct: &#39;direct&#39;&gt;, </span>
+<span class="n n-Quoted">        update_date=datetime.date(2026, 12, 2))</span>
+<span class="n n-Quoted">    </span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">`</span>
+
+<span class="o">!!!</span><span class="w"> </span><span class="n">example</span><span class="w"> </span><span class="s2">&quot;UsStockInfo&quot;</span>
+<span class="w">    </span><span class="n n-Quoted">`</span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">python</span>
+<span class="n n-Quoted">    code (str):                                     商品代碼</span>
+<span class="n n-Quoted">    exchange (str):                                 交易所</span>
+<span class="n n-Quoted">    exchange_mic (ExchangeMic):                     Mic Code</span>
+<span class="n n-Quoted">    name (str):                                     商品名稱</span>
+<span class="n n-Quoted">    short_name (str):                               商品名稱縮寫</span>
+<span class="n n-Quoted">    instrument_type (InstrumentType):               商品類型</span>
+<span class="n n-Quoted">    currency (Currency):                            交易幣別</span>
+<span class="n n-Quoted">    reference (float):                              參考價</span>
+<span class="n n-Quoted">    reference_date (datetime):                      參考價日期</span>
+<span class="n n-Quoted">    trading_suspended (bool):                       暫停交易</span>
+<span class="n n-Quoted">    industry_l1 (IndustryL1):                       產業分類第一層</span>
+<span class="n n-Quoted">    industry_l2 (IndustryL2):                       產業分類第二層</span>
+<span class="n n-Quoted">    classification_source (ClassificationSource):   產業分類的來源</span>
+<span class="n n-Quoted">    update_date (date):                             資料日期</span>
+<span class="n n-Quoted">    </span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">`</span>
+
+<span class="w">    </span><span class="o">-</span><span class="w"> </span><span class="n">Python</span><span class="w"> </span><span class="n">的</span><span class="w"> </span><span class="n">SDK</span><span class="w"> </span><span class="n">物件</span><span class="w"> </span><span class="n">repr</span><span class="w"> </span><span class="n">中，值為</span><span class="w"> </span><span class="n n-Quoted">`None`</span><span class="w"> </span><span class="n">的欄位會被省略。</span>
+</code></pre></div>
+
 <h2 id="combo">組合合約<a class="headerlink" href="#combo" title="Permanent link">&para;</a></h2>
 <p>期交所提供<strong>組合式委託</strong>，將兩支期貨／選擇權合約組成單一委託同時交易，例如期貨跨月價差、選擇權跨式組合，各類型的定義與規範見期交所<a href="https://www.taifex.com.tw/cht/4/oamIntroduction">委託單種介紹</a>。要交易的組合在 Shioaji 中以<strong>組合合約（<code>ComboContract</code>）</strong>表示，同一個合約可用於<a href="../order/Combo/">組合單</a>下單，也可用於<a href="../market_data/streaming/combo/">組合商品行情</a>（訂閱、快照、歷史資料）。</p>
 <p>以 <code>api.contracts.combo()</code> 將兩支商品的合約物件（<code>Contract</code>）放入 <code>legs</code>，即可建立組合合約；挑選的商品與 <code>legs</code> 內的順序決定<strong>組合類型</strong>，順序為期交所規定、不可顛倒：</p>
@@ -3557,7 +3625,7 @@ combo_type:           選填，組合類型；省略時自動推導
 </div>
 </div>
 </div>
-<h3 id="_16">範例<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<h3 id="_17">範例<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">Python</label><label for="__tabbed_13_2">HTTP</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3636,7 +3704,7 @@ contracts: validation: combo shape is ambiguous ([Straddle, ConversionReversal])
 </div>
 </div>
 </div>
-<h3 id="_17">列舉期貨組合<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<h3 id="_18">列舉期貨組合<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
 <p>不確定要組哪一組時，可用 <code>combo_futures</code> 列出一個期貨家族目前所有合法的跨月價差組合，直接挑選使用，不需要自己排順序。僅支援期貨跨月價差；選擇權組合請用 <code>contracts.combo()</code> 指定商品。</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">Python</label><label for="__tabbed_14_2">HTTP</label></div>
 <div class="tabbed-content">
@@ -3710,7 +3778,7 @@ region: 市場別，預設台灣
 </div>
 </div>
 </div>
-<h2 id="_18">最小跳動單位<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
+<h2 id="_19">最小跳動單位<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h2>
 <p>期貨與選擇權的最小跳動單位（tick）會隨價格或權利金而變化。<code>FuturesInfo</code> / <code>OptionInfo</code> 的三個欄位一起描述這個規則：</p>
 <ul>
 <li><strong><code>tick_basis</code></strong> — 跳動單位如何決定：<ul>
@@ -3789,7 +3857,7 @@ region:        市場別，預設 TW
 <p class="admonition-title">提醒</p>
 <p><code>tick_bands()</code> 僅適用於 <code>tick_rule</code> 有值的期貨與選擇權（如股票期貨、選擇權）。對固定跳動商品（<code>tick_basis='fixed'</code>、<code>tick_rule=None</code>，如指數期貨）呼叫會拋出 <code>ShioajiValueError</code>，這類商品直接使用 <code>tick</code> 欄位即可。</p>
 </div>
-<h2 id="_19">相容性<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h2>
+<h2 id="_20">相容性<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="16:2"><input checked="checked" id="__tabbed_16_1" name="__tabbed_16" type="radio" /><input id="__tabbed_16_2" name="__tabbed_16" type="radio" /><div class="tabbed-labels"><label for="__tabbed_16_1">Python</label><label for="__tabbed_16_2">HTTP</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">

@@ -103,6 +103,7 @@ api.contracts.list(sj.SecurityType.Futures)   # futures
 api.contracts.list(sj.SecurityType.Option)    # options
 api.contracts.list(sj.SecurityType.Index)     # indices
 api.contracts.list(sj.SecurityType.Warrant)   # warrants
+api.contracts.list(sj.SecurityType.Stock, "US")     # U.S. stocks
 
 ```
 
@@ -114,6 +115,7 @@ Out
 [Contract(security_type='OPT', region='TW', exchange='TAIFEX', code='TGO14900H6'), Contract(security_type='OPT', region='TW', exchange='TAIFEX', code='TGO14900T6'), ...]
 [Contract(security_type='IND', region='TW', exchange='OTC', code='EMP88'), Contract(security_type='IND', region='TW', exchange='OTC', code='GTCI'), ...]
 [Contract(security_type='WRT', region='TW', exchange='TSE', code='03007T'), Contract(security_type='WRT', region='TW', exchange='TSE', code='030103'), ...]
+[Contract(security_type='STK', region='US', exchange='NYSE', code='A'), Contract(security_type='STK', region='US', exchange='NYSE', code='AA'), ...]
 
 ```
 
@@ -1033,6 +1035,58 @@ include_name: whether to include the underlying name and warrant count, defaults
 region:       market region, defaults to TW
 
 ```
+
+### U.S. Stocks
+
+Query by u.s. stock code, then get the details:
+
+````
+!!! info "In"
+    ```python
+    c = api.contracts.get("AAPL", "US")
+    api.contracts.info(c)
+    ```
+
+!!! done "Out"
+    ```python
+    UsStockInfo(
+        code='AAPL', 
+        exchange='NASDAQ', 
+        exchange_mic=<ExchangeMic.XNGS: 'XNGS'>, 
+        name='Apple Inc.', 
+        short_name='Apple', 
+        instrument_type=<InstrumentType.CS: 'CS'>, 
+        currency=<Currency.USD: 'USD'>, 
+        reference=351.19, 
+        reference_date=datetime.date(2026, 12, 1), 
+        trading_suspended=False, 
+        industry_l1=<IndustryL1.Technology: 55>, 
+        industry_l2=<IndustryL2.Hardware: 5515>, 
+        classification_source=<ClassificationSource.Direct: 'direct'>, 
+        update_date=datetime.date(2026, 12, 2)),
+    ```
+
+!!! example "UsStockInfo"
+    ```python
+    code (str):                                     product code
+    exchange (str):                                 exchange
+    exchange_mic (ExchangeMic):                     Mic Code
+    name (str):                                     product name
+    short_name (str):                               product short name
+    instrument_type (InstrumentType):               instrument type
+    currency (Currency):                            currency
+    reference (float):                              reference
+    reference_date (datetime):                      reference date
+    trading_suspended (bool):                       trading suspended
+    industry_l1 (IndustryL1):                       industry level 1
+    industry_l2 (IndustryL2):                       industry level 2
+    classification_source (ClassificationSource):   classification source
+    update_date (date):                             update date
+    ```
+
+    - In the Python SDK object repr, fields whose value is `None` are omitted.
+
+````
 
 ## Combo Contracts
 

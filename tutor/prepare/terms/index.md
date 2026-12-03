@@ -379,6 +379,8 @@ Go to the sign center to check your account's test status.
 
 [Futures API Sign Center](https://www.sinotrade.com.tw/newweb/signCenter/F_openApi/)
 
+[Intl API Sign Center](https://www.sinotrade.com.tw/newweb/signCenter/H_openApi/)
+
 Note
 
 If you only need shioaji, completing the **signing** and **python test** is sufficient; the `T4 test` is not required.
