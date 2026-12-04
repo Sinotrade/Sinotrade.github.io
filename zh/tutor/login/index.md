@@ -1,4 +1,4 @@
-使用Shioaji必須擁有永豐金帳戶。若你還沒有擁有永豐金帳戶，可詳見[開戶](../prepare/open_account/)。登入方式使用 API Key 作為，申請可參見 [金鑰與憑證申請](../prepare/token/)。
+使用Shioaji必須擁有永豐金帳戶。若你還沒有擁有永豐金帳戶，可詳見[開戶](../prepare/open_account/)。使用 API Key 作為登入方式，申請可參見 [金鑰與憑證申請](../prepare/token/)。
 
 In
 
@@ -208,7 +208,7 @@ server 啟動時自動挑列表中第一個證券 / 期貨帳號作為預設帳�
 
 server 啟動時自動挑列表中第一個證券 / 期貨帳號作為預設帳號；下單 request 中 `account` 不帶 `broker_id` / `account_id` 即使用預設；若要指定帳號，請帶 `broker_id` + `account_id`。
 
-## 登出
+### 登出
 
 登出功能將關閉客戶端及服務端之間的連接。為了提供優質的服務，我們從 2021/08/06 開始[限制](../limit/)連線數。在不使用的時候終止程式是一個良好的習慣。
 
