@@ -34,6 +34,7 @@
 - [組合商品](https://sinotrade.github.io/zh/tutor/market_data/streaming/combo/index.md)
 - [加值資料](https://sinotrade.github.io/zh/tutor/market_data/streaming/enriched/index.md)
 - [期貨選擇權](https://sinotrade.github.io/zh/tutor/market_data/streaming/futures/index.md)
+- [海外證券](https://sinotrade.github.io/zh/tutor/market_data/streaming/intlstocks/index.md)
 - [市場訊號](https://sinotrade.github.io/zh/tutor/market_data/streaming/signals/index.md)
 - [證券](https://sinotrade.github.io/zh/tutor/market_data/streaming/stocks/index.md)
 - [組合單](https://sinotrade.github.io/zh/tutor/order/Combo/index.md)
