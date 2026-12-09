@@ -1038,57 +1038,60 @@ region:       市場別，預設 TW
 
 ```
 
-### 美國證券
+### 海外證券
 
 以美國證券代碼查詢，再取得詳細資訊：
 
-````
-!!! info "In"
-    ```python
-    c = api.contracts.get("AAPL", "US")
-    api.contracts.info(c)
-    ```
+In
 
-!!! done "Out"
-    ```python
-    UsStockInfo(
-        code='AAPL', 
-        exchange='NASDAQ', 
-        exchange_mic=<ExchangeMic.XNGS: 'XNGS'>, 
-        name='Apple Inc.', 
-        short_name='Apple', 
-        instrument_type=<InstrumentType.CS: 'CS'>, 
-        currency=<Currency.USD: 'USD'>, 
-        reference=351.19, 
-        reference_date=datetime.date(2026, 12, 1), 
-        trading_suspended=False, 
-        industry_l1=<IndustryL1.Technology: 55>, 
-        industry_l2=<IndustryL2.Hardware: 5515>, 
-        classification_source=<ClassificationSource.Direct: 'direct'>, 
-        update_date=datetime.date(2026, 12, 2))
-    ```
+```
+c = api.contracts.get("AAPL", "US")
+api.contracts.info(c)
 
-!!! example "UsStockInfo"
-    ```python
-    code (str):                                     商品代碼
-    exchange (str):                                 交易所
-    exchange_mic (ExchangeMic):                     Mic Code
-    name (str):                                     商品名稱
-    short_name (str):                               商品名稱縮寫
-    instrument_type (InstrumentType):               商品類型
-    currency (Currency):                            交易幣別
-    reference (float):                              參考價
-    reference_date (datetime):                      參考價日期
-    trading_suspended (bool):                       暫停交易
-    industry_l1 (IndustryL1):                       產業分類第一層
-    industry_l2 (IndustryL2):                       產業分類第二層
-    classification_source (ClassificationSource):   產業分類的來源
-    update_date (date):                             資料日期
-    ```
+```
 
-    - Python 的 SDK 物件 repr 中，值為 `None` 的欄位會被省略。
+Out
 
-````
+```
+UsStockInfo(
+    code='AAPL', 
+    exchange='NASDAQ', 
+    exchange_mic=<ExchangeMic.XNGS: 'XNGS'>, 
+    name='Apple Inc.', 
+    short_name='Apple', 
+    instrument_type=<InstrumentType.CS: 'CS'>, 
+    currency=<Currency.USD: 'USD'>, 
+    reference=351.19, 
+    reference_date=datetime.date(2026, 12, 1), 
+    trading_suspended=False, 
+    industry_l1=<IndustryL1.Technology: 55>, 
+    industry_l2=<IndustryL2.Hardware: 5515>, 
+    classification_source=<ClassificationSource.Direct: 'direct'>, 
+    update_date=datetime.date(2026, 12, 2))
+
+```
+
+UsStockInfo
+
+```
+code (str):                                     商品代碼
+exchange (str):                                 交易所
+exchange_mic (ExchangeMic):                     Mic Code
+name (str):                                     商品名稱
+short_name (str):                               商品名稱縮寫
+instrument_type (InstrumentType):               商品類型
+currency (Currency):                            交易幣別
+reference (float):                              參考價
+reference_date (datetime):                      參考價日期
+trading_suspended (bool):                       暫停交易
+industry_l1 (IndustryL1):                       產業分類第一層
+industry_l2 (IndustryL2):                       產業分類第二層
+classification_source (ClassificationSource):   產業分類的來源
+update_date (date):                             資料日期
+
+```
+
+- Python 的 SDK 物件 repr 中，值為 `None` 的欄位會被省略。
 
 ## 組合合約
 

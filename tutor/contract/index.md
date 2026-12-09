@@ -1036,57 +1036,60 @@ region:       market region, defaults to TW
 
 ```
 
-### U.S. Stocks
+### Foreign Securities
 
 Query by u.s. stock code, then get the details:
 
-````
-!!! info "In"
-    ```python
-    c = api.contracts.get("AAPL", "US")
-    api.contracts.info(c)
-    ```
+In
 
-!!! done "Out"
-    ```python
-    UsStockInfo(
-        code='AAPL', 
-        exchange='NASDAQ', 
-        exchange_mic=<ExchangeMic.XNGS: 'XNGS'>, 
-        name='Apple Inc.', 
-        short_name='Apple', 
-        instrument_type=<InstrumentType.CS: 'CS'>, 
-        currency=<Currency.USD: 'USD'>, 
-        reference=351.19, 
-        reference_date=datetime.date(2026, 12, 1), 
-        trading_suspended=False, 
-        industry_l1=<IndustryL1.Technology: 55>, 
-        industry_l2=<IndustryL2.Hardware: 5515>, 
-        classification_source=<ClassificationSource.Direct: 'direct'>, 
-        update_date=datetime.date(2026, 12, 2)),
-    ```
+```
+c = api.contracts.get("AAPL", "US")
+api.contracts.info(c)
 
-!!! example "UsStockInfo"
-    ```python
-    code (str):                                     product code
-    exchange (str):                                 exchange
-    exchange_mic (ExchangeMic):                     Mic Code
-    name (str):                                     product name
-    short_name (str):                               product short name
-    instrument_type (InstrumentType):               instrument type
-    currency (Currency):                            currency
-    reference (float):                              reference
-    reference_date (datetime):                      reference date
-    trading_suspended (bool):                       trading suspended
-    industry_l1 (IndustryL1):                       industry level 1
-    industry_l2 (IndustryL2):                       industry level 2
-    classification_source (ClassificationSource):   classification source
-    update_date (date):                             update date
-    ```
+```
 
-    - In the Python SDK object repr, fields whose value is `None` are omitted.
+Out
 
-````
+```
+UsStockInfo(
+    code='AAPL', 
+    exchange='NASDAQ', 
+    exchange_mic=<ExchangeMic.XNGS: 'XNGS'>, 
+    name='Apple Inc.', 
+    short_name='Apple', 
+    instrument_type=<InstrumentType.CS: 'CS'>, 
+    currency=<Currency.USD: 'USD'>, 
+    reference=351.19, 
+    reference_date=datetime.date(2026, 12, 1), 
+    trading_suspended=False, 
+    industry_l1=<IndustryL1.Technology: 55>, 
+    industry_l2=<IndustryL2.Hardware: 5515>, 
+    classification_source=<ClassificationSource.Direct: 'direct'>, 
+    update_date=datetime.date(2026, 12, 2)),
+
+```
+
+UsStockInfo
+
+```
+code (str):                                     product code
+exchange (str):                                 exchange
+exchange_mic (ExchangeMic):                     Mic Code
+name (str):                                     product name
+short_name (str):                               product short name
+instrument_type (InstrumentType):               instrument type
+currency (Currency):                            currency
+reference (float):                              reference
+reference_date (datetime):                      reference date
+trading_suspended (bool):                       trading suspended
+industry_l1 (IndustryL1):                       industry level 1
+industry_l2 (IndustryL2):                       industry level 2
+classification_source (ClassificationSource):   classification source
+update_date (date):                             update date
+
+```
+
+- In the Python SDK object repr, fields whose value is `None` are omitted.
 
 ## Combo Contracts
 

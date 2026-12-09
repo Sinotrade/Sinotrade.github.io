@@ -896,7 +896,7 @@
           <li class="md-nav__item">
   <a href="#_16" class="md-nav__link">
     <span class="md-ellipsis">
-      美國證券
+      海外證券
     </span>
   </a>
   
@@ -2417,7 +2417,7 @@
           <li class="md-nav__item">
   <a href="#_16" class="md-nav__link">
     <span class="md-ellipsis">
-      美國證券
+      海外證券
     </span>
   </a>
   
@@ -3443,54 +3443,54 @@ region:       市場別，預設 TW
 </div>
 </div>
 </div>
-<h3 id="_16">美國證券<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<h3 id="_16">海外證券<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
 <p>以美國證券代碼查詢，再取得詳細資訊：</p>
-<div class="codehilite"><pre><span></span><code><span class="o">!!!</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="s2">&quot;In&quot;</span>
-<span class="w">    </span><span class="n n-Quoted">`</span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">python</span>
-<span class="n n-Quoted">    c = api.contracts.get(&quot;AAPL&quot;, &quot;US&quot;)</span>
-<span class="n n-Quoted">    api.contracts.info(c)</span>
-<span class="n n-Quoted">    </span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">`</span>
-
-<span class="o">!!!</span><span class="w"> </span><span class="n">done</span><span class="w"> </span><span class="s2">&quot;Out&quot;</span>
-<span class="w">    </span><span class="n n-Quoted">`</span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">python</span>
-<span class="n n-Quoted">    UsStockInfo(</span>
-<span class="n n-Quoted">        code=&#39;AAPL&#39;, </span>
-<span class="n n-Quoted">        exchange=&#39;NASDAQ&#39;, </span>
-<span class="n n-Quoted">        exchange_mic=&lt;ExchangeMic.XNGS: &#39;XNGS&#39;&gt;, </span>
-<span class="n n-Quoted">        name=&#39;Apple Inc.&#39;, </span>
-<span class="n n-Quoted">        short_name=&#39;Apple&#39;, </span>
-<span class="n n-Quoted">        instrument_type=&lt;InstrumentType.CS: &#39;CS&#39;&gt;, </span>
-<span class="n n-Quoted">        currency=&lt;Currency.USD: &#39;USD&#39;&gt;, </span>
-<span class="n n-Quoted">        reference=351.19, </span>
-<span class="n n-Quoted">        reference_date=datetime.date(2026, 12, 1), </span>
-<span class="n n-Quoted">        trading_suspended=False, </span>
-<span class="n n-Quoted">        industry_l1=&lt;IndustryL1.Technology: 55&gt;, </span>
-<span class="n n-Quoted">        industry_l2=&lt;IndustryL2.Hardware: 5515&gt;, </span>
-<span class="n n-Quoted">        classification_source=&lt;ClassificationSource.Direct: &#39;direct&#39;&gt;, </span>
-<span class="n n-Quoted">        update_date=datetime.date(2026, 12, 2))</span>
-<span class="n n-Quoted">    </span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">`</span>
-
-<span class="o">!!!</span><span class="w"> </span><span class="n">example</span><span class="w"> </span><span class="s2">&quot;UsStockInfo&quot;</span>
-<span class="w">    </span><span class="n n-Quoted">`</span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">python</span>
-<span class="n n-Quoted">    code (str):                                     商品代碼</span>
-<span class="n n-Quoted">    exchange (str):                                 交易所</span>
-<span class="n n-Quoted">    exchange_mic (ExchangeMic):                     Mic Code</span>
-<span class="n n-Quoted">    name (str):                                     商品名稱</span>
-<span class="n n-Quoted">    short_name (str):                               商品名稱縮寫</span>
-<span class="n n-Quoted">    instrument_type (InstrumentType):               商品類型</span>
-<span class="n n-Quoted">    currency (Currency):                            交易幣別</span>
-<span class="n n-Quoted">    reference (float):                              參考價</span>
-<span class="n n-Quoted">    reference_date (datetime):                      參考價日期</span>
-<span class="n n-Quoted">    trading_suspended (bool):                       暫停交易</span>
-<span class="n n-Quoted">    industry_l1 (IndustryL1):                       產業分類第一層</span>
-<span class="n n-Quoted">    industry_l2 (IndustryL2):                       產業分類第二層</span>
-<span class="n n-Quoted">    classification_source (ClassificationSource):   產業分類的來源</span>
-<span class="n n-Quoted">    update_date (date):                             資料日期</span>
-<span class="n n-Quoted">    </span><span class="n n-Quoted n-Quoted-Escape">``</span><span class="n n-Quoted">`</span>
-
-<span class="w">    </span><span class="o">-</span><span class="w"> </span><span class="n">Python</span><span class="w"> </span><span class="n">的</span><span class="w"> </span><span class="n">SDK</span><span class="w"> </span><span class="n">物件</span><span class="w"> </span><span class="n">repr</span><span class="w"> </span><span class="n">中，值為</span><span class="w"> </span><span class="n n-Quoted">`None`</span><span class="w"> </span><span class="n">的欄位會被省略。</span>
+<div class="admonition info">
+<p class="admonition-title">In</p>
+<div class="highlight"><pre><span></span><code><span class="n">c</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;AAPL&quot;</span><span class="p">,</span> <span class="s2">&quot;US&quot;</span><span class="p">)</span>
+<span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
 </code></pre></div>
-
+</div>
+<div class="admonition done">
+<p class="admonition-title">Out</p>
+<div class="highlight"><pre><span></span><code><span class="n">UsStockInfo</span><span class="p">(</span>
+    <span class="n">code</span><span class="o">=</span><span class="s1">&#39;AAPL&#39;</span><span class="p">,</span> 
+    <span class="n">exchange</span><span class="o">=</span><span class="s1">&#39;NASDAQ&#39;</span><span class="p">,</span> 
+    <span class="n">exchange_mic</span><span class="o">=&lt;</span><span class="n">ExchangeMic</span><span class="o">.</span><span class="n">XNGS</span><span class="p">:</span> <span class="s1">&#39;XNGS&#39;</span><span class="o">&gt;</span><span class="p">,</span> 
+    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;Apple Inc.&#39;</span><span class="p">,</span> 
+    <span class="n">short_name</span><span class="o">=</span><span class="s1">&#39;Apple&#39;</span><span class="p">,</span> 
+    <span class="n">instrument_type</span><span class="o">=&lt;</span><span class="n">InstrumentType</span><span class="o">.</span><span class="n">CS</span><span class="p">:</span> <span class="s1">&#39;CS&#39;</span><span class="o">&gt;</span><span class="p">,</span> 
+    <span class="n">currency</span><span class="o">=&lt;</span><span class="n">Currency</span><span class="o">.</span><span class="n">USD</span><span class="p">:</span> <span class="s1">&#39;USD&#39;</span><span class="o">&gt;</span><span class="p">,</span> 
+    <span class="n">reference</span><span class="o">=</span><span class="mf">351.19</span><span class="p">,</span> 
+    <span class="n">reference_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> 
+    <span class="n">trading_suspended</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> 
+    <span class="n">industry_l1</span><span class="o">=&lt;</span><span class="n">IndustryL1</span><span class="o">.</span><span class="n">Technology</span><span class="p">:</span> <span class="mi">55</span><span class="o">&gt;</span><span class="p">,</span> 
+    <span class="n">industry_l2</span><span class="o">=&lt;</span><span class="n">IndustryL2</span><span class="o">.</span><span class="n">Hardware</span><span class="p">:</span> <span class="mi">5515</span><span class="o">&gt;</span><span class="p">,</span> 
+    <span class="n">classification_source</span><span class="o">=&lt;</span><span class="n">ClassificationSource</span><span class="o">.</span><span class="n">Direct</span><span class="p">:</span> <span class="s1">&#39;direct&#39;</span><span class="o">&gt;</span><span class="p">,</span> 
+    <span class="n">update_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</code></pre></div>
+</div>
+<div class="admonition example">
+<p class="admonition-title">UsStockInfo</p>
+<div class="highlight"><pre><span></span><code><span class="n">code</span> <span class="p">(</span><span class="nb">str</span><span class="p">):</span>                                     <span class="n">商品代碼</span>
+<span class="n">exchange</span> <span class="p">(</span><span class="nb">str</span><span class="p">):</span>                                 <span class="n">交易所</span>
+<span class="n">exchange_mic</span> <span class="p">(</span><span class="n">ExchangeMic</span><span class="p">):</span>                     <span class="n">Mic</span> <span class="n">Code</span>
+<span class="n">name</span> <span class="p">(</span><span class="nb">str</span><span class="p">):</span>                                     <span class="n">商品名稱</span>
+<span class="n">short_name</span> <span class="p">(</span><span class="nb">str</span><span class="p">):</span>                               <span class="n">商品名稱縮寫</span>
+<span class="n">instrument_type</span> <span class="p">(</span><span class="n">InstrumentType</span><span class="p">):</span>               <span class="n">商品類型</span>
+<span class="n">currency</span> <span class="p">(</span><span class="n">Currency</span><span class="p">):</span>                            <span class="n">交易幣別</span>
+<span class="n">reference</span> <span class="p">(</span><span class="nb">float</span><span class="p">):</span>                              <span class="n">參考價</span>
+<span class="n">reference_date</span> <span class="p">(</span><span class="n">datetime</span><span class="p">):</span>                      <span class="n">參考價日期</span>
+<span class="n">trading_suspended</span> <span class="p">(</span><span class="nb">bool</span><span class="p">):</span>                       <span class="n">暫停交易</span>
+<span class="n">industry_l1</span> <span class="p">(</span><span class="n">IndustryL1</span><span class="p">):</span>                       <span class="n">產業分類第一層</span>
+<span class="n">industry_l2</span> <span class="p">(</span><span class="n">IndustryL2</span><span class="p">):</span>                       <span class="n">產業分類第二層</span>
+<span class="n">classification_source</span> <span class="p">(</span><span class="n">ClassificationSource</span><span class="p">):</span>   <span class="n">產業分類的來源</span>
+<span class="n">update_date</span> <span class="p">(</span><span class="n">date</span><span class="p">):</span>                             <span class="n">資料日期</span>
+</code></pre></div>
+<ul>
+<li>Python 的 SDK 物件 repr 中，值為 <code>None</code> 的欄位會被省略。</li>
+</ul>
+</div>
 <h2 id="combo">組合合約<a class="headerlink" href="#combo" title="Permanent link">&para;</a></h2>
 <p>期交所提供<strong>組合式委託</strong>，將兩支期貨／選擇權合約組成單一委託同時交易，例如期貨跨月價差、選擇權跨式組合，各類型的定義與規範見期交所<a href="https://www.taifex.com.tw/cht/4/oamIntroduction">委託單種介紹</a>。要交易的組合在 Shioaji 中以<strong>組合合約（<code>ComboContract</code>）</strong>表示，同一個合約可用於<a href="../order/Combo/">組合單</a>下單，也可用於<a href="../market_data/streaming/combo/">組合商品行情</a>（訂閱、快照、歷史資料）。</p>
 <p>以 <code>api.contracts.combo()</code> 將兩支商品的合約物件（<code>Contract</code>）放入 <code>legs</code>，即可建立組合合約；挑選的商品與 <code>legs</code> 內的順序決定<strong>組合類型</strong>，順序為期交所規定、不可顛倒：</p>
