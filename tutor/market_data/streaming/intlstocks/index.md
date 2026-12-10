@@ -86,17 +86,13 @@ Notes
 
 US trades come in two quote types. Both return the `UsTick` type with the same fields; they differ in which trades are pushed:
 
-| Quote type | What is pushed | | --- | --- | | `QuoteType.Tick` (default) | Trimmed trades: regular-session trades that update the last price (`updates_last=True`), plus pre-market, after-hours and overnight round-lot trades (`updates_last=False`) | | `QuoteType.TickFull` | Every trade: also includes odd-lot, special-condition and volume-only trades |
+| Quote type | What is pushed | | --- | --- | | `Tick` (default) | Trimmed trades: regular-session trades that update the last price (`updates_last=True`), plus pre-market, after-hours and overnight round-lot trades (`updates_last=False`) | | `TickFull` | Every trade: also includes odd-lot, special-condition and volume-only trades |
 
-Tick or TickFull?
-
-- `Tick` is enough for watching the market and most strategies. For active stocks, `Tick` carries only about 20% of the `TickFull` message count (most US trades are odd lots).
 - Although `Tick` does not send odd lots, cumulative fields such as `total_volume` and `total_amount` are still complete (odd lots included).
-- Use `TickFull` only when you need every odd-lot or special-condition trade.
 - **Subscribe to only one of them per symbol.** If you subscribe to both, overlapping trades arrive twice; the SDK does not de-duplicate.
 - Because `Tick` skips odd lots and other trades, `serial_num` has gaps: only check that it increases, and do not use it to detect missed messages. `TickFull` and `BidAsk` share one sequence, which is contiguous only when both are subscribed.
 
-#### Tick
+### Tick
 
 In
 
@@ -118,16 +114,100 @@ api.subscribe(
 Out
 
 ```
-UsTick(code='AAPL', exchange=<Exchange.NASDAQ: 'NASDAQ'>, datetime='2026-12-07T15:02:31.482913Z', price=352.4, volume=100, close=352.4, odd_lot=False, updates_last=True, trade_cond=0, session=<UsTradingSession.Regular: 'Regular'>, ext_close=None)
+UsTick(
+    code='AAPL', 
+    exchange=<Exchange.NASDAQ: 'NASDAQ'>, 
+    datetime='2026-12-10T08:27:08.117100Z', 
+    price=347.8, 
+    volume=100, 
+    close=352.27, 
+    odd_lot=False, 
+    updates_last=False, 
+    trade_cond=20, 
+    session=<UsTradingSession.Overnight: 'Overnight'>, 
+    ext_close=347.8
+    )
 
 ```
 
-#### TickFull
+**Tick**
 
 In
 
 ```
-contract = api.contracts.get("AAPL", region="US")
+# Subscribe
+curl -X POST http://localhost:8080/api/v1/stream/subscribe \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "security_type": "STK",
+    "exchange": "NASDAQ",
+    "code": "NVDA",
+    "quote_type": "Tick"
+  }'
+
+# Open SSE to receive ticks (Ctrl+C to stop)
+curl -N http://localhost:8080/api/v1/stream/data/tick_stk_us
+
+# Unsubscribe
+# curl -X POST http://localhost:8080/api/v1/stream/unsubscribe \
+#   -H 'Content-Type: application/json' \
+#   -d '{
+#     "security_type": "STK",
+#     "exchange": "NASDAQ",
+#     "code": "NVDA",
+#     "quote_type": "Tick"
+#   }'
+
+```
+
+Out
+
+```
+event:tick_stk_us
+data:{
+  "exchange": "NASDAQ",
+  "code": "NVDA",
+  "datetime": 1796891802907590,
+  "exchange_datetime": 1796891802907000,
+  "price": "132.75",
+  "volume": 100,
+  "close": "132.82",
+  "open": null,
+  "high": null,
+  "low": null,
+  "avg_price": "132.611291196",
+  "amount": "13275",
+  "total_amount": "549462179",
+  "total_volume": 6011281,
+  "tick_type": 0,
+  "chg_type": 0,
+  "price_chg": "0",
+  "pct_chg": "0",
+  "bid_side_total_vol": 0,
+  "ask_side_total_vol": 0,
+  "bid_side_total_cnt": 0,
+  "ask_side_total_cnt": 0,
+  "odd_lot": false,
+  "updates_last": false,
+  "trade_cond": 20,
+  "ext_trade_cond": 2000,
+  "session": "Overnight",
+  "market_phase": 2,
+  "tradable_status": 1,
+  "ext_close": "132.75",
+  "ext_high": "135.26",
+  "ext_low": "130.8773",
+  "serial_num": 158559
+}
+
+```
+
+### TickFull
+
+In
+
+```
+contract = api.contracts.get("TSLA", region="US")
 api.subscribe(
     contract,
     quote_type=sj.QuoteType.TickFull,
@@ -144,7 +224,19 @@ api.subscribe(
 Out
 
 ```
-UsTick(code='AAPL', exchange=<Exchange.NASDAQ: 'NASDAQ'>, datetime='2026-12-07T15:02:31.517046Z', price=352.41, volume=3, close=352.4, odd_lot=True, updates_last=False, trade_cond=0, session=<UsTradingSession.Regular: 'Regular'>, ext_close=None)
+UsTick(
+    code='TSLA', 
+    exchange=<Exchange.NASDAQ: 'NASDAQ'>, 
+    datetime='2026-12-10T08:22:10.465530Z', 
+    price=351.3026, 
+    volume=1, 
+    close=349.02, 
+    odd_lot=True, 
+    updates_last=False, 
+    trade_cond=27, 
+    session=<UsTradingSession.Overnight: 'Overnight'>, 
+    ext_close=351.1462
+    )
 
 ```
 
@@ -152,7 +244,7 @@ Show all fields
 
 By default only a summary is shown. To get the full payload, refer to the [Callback (Python only)](#callback-python-only) section below and define your own callback.
 
-**Tick**
+**TickFull**
 
 In
 
@@ -163,8 +255,8 @@ curl -X POST http://localhost:8080/api/v1/stream/subscribe \
   -d '{
     "security_type": "STK",
     "exchange": "NASDAQ",
-    "code": "AAPL",
-    "quote_type": "Tick"
+    "code": "TSLA",
+    "quote_type": "TickFull"
   }'
 
 # Open SSE to receive ticks (Ctrl+C to stop)
@@ -176,8 +268,8 @@ curl -N http://localhost:8080/api/v1/stream/data/tick_stk_us
 #   -d '{
 #     "security_type": "STK",
 #     "exchange": "NASDAQ",
-#     "code": "AAPL",
-#     "quote_type": "Tick"
+#     "code": "TSLA",
+#     "quote_type": "TickFull"
 #   }'
 
 ```
@@ -187,28 +279,21 @@ Out
 ```
 event:tick_stk_us
 data:{
-  "code": "AAPL",
+  "code": "TSLA",
   "exchange": "NASDAQ",
-  "datetime": 1796655751482913,
-  "exchange_datetime": 1796655751480127,
-  "price": "352.4",
-  "volume": 100,
-  "close": "352.4",
-  "open": "350.12",
-  "high": "353.05",
-  "low": "349.8",
-  "updates_last": true,
-  "odd_lot": false,
-  "session": "Regular",
-  "ext_close": null,
+  "datetime": 1796890930465530,
+  "price": "351.3026",
+  "volume": 1,
+  "close": "349.02",
+  "odd_lot": true,
+  "updates_last": false,
+  "trade_cond": 27,
+  "session": "Overnight",
+  "ext_close": "351.1462",
   ...
 }
 
 ```
-
-**TickFull**
-
-Change `quote_type` to `"TickFull"`; events are still delivered as `tick_stk_us`. Unsubscribe with the same `quote_type`, since `Tick` and `TickFull` are separate subscriptions.
 
 ### Attributes
 

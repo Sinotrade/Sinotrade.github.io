@@ -84,19 +84,15 @@ quote_type:    訂閱類型 {Tick, TickFull, BidAsk}
 
 ## Tick
 
-美股成交有兩種訂閱類型，兩者回傳的資料型別都是 `UsTick`、欄位相同，差別在推送的成交範圍：
+美股成交有兩種訂閱類型，兩者資料型別都是 `UsTick`、欄位相同，差別在推送的成交範圍：
 
-| 訂閱類型 | 推送內容 | | --- | --- | | `QuoteType.Tick`（預設） | 精簡成交：正規盤會更新最新價的成交（`updates_last=True`），以及盤前、盤後、夜盤的整股成交（`updates_last=False`） | | `QuoteType.TickFull` | 完整成交：另含零股、特殊條件與只更新量的成交 |
+| 訂閱類型 | 推送內容 | | --- | --- | | `Tick`（預設） | 盤前、盤後、夜盤的整股成交（`updates_last=False`）及正規盤會更新最新價的成交（`updates_last=True`） | | `TickFull` | 含零股、特殊條件與單純更新量的成交 |
 
-Tick 與 TickFull 該選哪一個？
-
-- 一般看盤、策略使用 `Tick` 即可。熱門股的 `Tick` 訊息量約只有 `TickFull` 的兩成（美股成交多數是零股）。
 - `Tick` 雖然不送零股，但 `total_volume`、`total_amount` 等累計欄位仍是完整的（已包含零股）。
-- 需要每一筆零股或特殊條件成交時才使用 `TickFull`。
 - **同一檔請擇一訂閱**。兩者都訂閱時，重疊的成交會收到兩次，SDK 不會去除重複。
 - `Tick` 不送零股等成交，`serial_num` 會跳號，只能確認遞增，請勿用來偵測漏收。`TickFull` 與 `BidAsk` 共用同一組流水號，兩者都訂閱時合起來才會連號。
 
-#### Tick
+### Tick
 
 In
 
@@ -118,16 +114,100 @@ api.subscribe(
 Out
 
 ```
-UsTick(code='AAPL', exchange=<Exchange.NASDAQ: 'NASDAQ'>, datetime='2026-12-07T15:02:31.482913Z', price=352.4, volume=100, close=352.4, odd_lot=False, updates_last=True, trade_cond=0, session=<UsTradingSession.Regular: 'Regular'>, ext_close=None)
+UsTick(
+    code='AAPL', 
+    exchange=<Exchange.NASDAQ: 'NASDAQ'>, 
+    datetime='2026-12-10T08:27:08.117100Z', 
+    price=347.8, 
+    volume=100, 
+    close=352.27, 
+    odd_lot=False, 
+    updates_last=False, 
+    trade_cond=20, 
+    session=<UsTradingSession.Overnight: 'Overnight'>, 
+    ext_close=347.8
+    )
 
 ```
 
-#### TickFull
+**Tick**
 
 In
 
 ```
-contract = api.contracts.get("AAPL", region="US")
+# 訂閱
+curl -X POST http://localhost:8080/api/v1/stream/subscribe \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "security_type": "STK",
+    "exchange": "NASDAQ",
+    "code": "NVDA",
+    "quote_type": "Tick"
+  }'
+
+# 開 SSE 收 tick（Ctrl+C 結束）
+curl -N http://localhost:8080/api/v1/stream/data/tick_stk_us
+
+# 取消訂閱
+# curl -X POST http://localhost:8080/api/v1/stream/unsubscribe \
+#   -H 'Content-Type: application/json' \
+#   -d '{
+#     "security_type": "STK",
+#     "exchange": "NASDAQ",
+#     "code": "NVDA",
+#     "quote_type": "Tick"
+#   }'
+
+```
+
+Out
+
+```
+event:tick_stk_us
+data:{
+  "exchange": "NASDAQ",
+  "code": "NVDA",
+  "datetime": 1796891802907590,
+  "exchange_datetime": 1796891802907000,
+  "price": "132.75",
+  "volume": 100,
+  "close": "132.82",
+  "open": null,
+  "high": null,
+  "low": null,
+  "avg_price": "132.611291196",
+  "amount": "13275",
+  "total_amount": "549462179",
+  "total_volume": 6011281,
+  "tick_type": 0,
+  "chg_type": 0,
+  "price_chg": "0",
+  "pct_chg": "0",
+  "bid_side_total_vol": 0,
+  "ask_side_total_vol": 0,
+  "bid_side_total_cnt": 0,
+  "ask_side_total_cnt": 0,
+  "odd_lot": false,
+  "updates_last": false,
+  "trade_cond": 20,
+  "ext_trade_cond": 2000,
+  "session": "Overnight",
+  "market_phase": 2,
+  "tradable_status": 1,
+  "ext_close": "132.75",
+  "ext_high": "135.26",
+  "ext_low": "130.8773",
+  "serial_num": 158559
+}
+
+```
+
+### TickFull
+
+In
+
+```
+contract = api.contracts.get("TSLA", region="US")
 api.subscribe(
     contract,
     quote_type=sj.QuoteType.TickFull,
@@ -144,7 +224,19 @@ api.subscribe(
 Out
 
 ```
-UsTick(code='AAPL', exchange=<Exchange.NASDAQ: 'NASDAQ'>, datetime='2026-12-07T15:02:31.517046Z', price=352.41, volume=3, close=352.4, odd_lot=True, updates_last=False, trade_cond=0, session=<UsTradingSession.Regular: 'Regular'>, ext_close=None)
+UsTick(
+    code='TSLA', 
+    exchange=<Exchange.NASDAQ: 'NASDAQ'>, 
+    datetime='2026-12-10T08:22:10.465530Z', 
+    price=351.3026, 
+    volume=1, 
+    close=349.02, 
+    odd_lot=True, 
+    updates_last=False, 
+    trade_cond=27, 
+    session=<UsTradingSession.Overnight: 'Overnight'>, 
+    ext_close=351.1462
+    )
 
 ```
 
@@ -152,7 +244,7 @@ UsTick(code='AAPL', exchange=<Exchange.NASDAQ: 'NASDAQ'>, datetime='2026-12-07T1
 
 預設不會展示所有欄位，僅顯示摘要。如需取得完整內容，請參考下方 [Callback](#callback-%E5%83%85-python) 章節自訂 callback 函式。
 
-**Tick**
+**TickFull**
 
 In
 
@@ -163,8 +255,8 @@ curl -X POST http://localhost:8080/api/v1/stream/subscribe \
   -d '{
     "security_type": "STK",
     "exchange": "NASDAQ",
-    "code": "AAPL",
-    "quote_type": "Tick"
+    "code": "TSLA",
+    "quote_type": "TickFull"
   }'
 
 # 開 SSE 收 tick（Ctrl+C 結束）
@@ -176,8 +268,8 @@ curl -N http://localhost:8080/api/v1/stream/data/tick_stk_us
 #   -d '{
 #     "security_type": "STK",
 #     "exchange": "NASDAQ",
-#     "code": "AAPL",
-#     "quote_type": "Tick"
+#     "code": "TSLA",
+#     "quote_type": "TickFull"
 #   }'
 
 ```
@@ -187,28 +279,21 @@ Out
 ```
 event:tick_stk_us
 data:{
-  "code": "AAPL",
+  "code": "TSLA",
   "exchange": "NASDAQ",
-  "datetime": 1796655751482913,
-  "exchange_datetime": 1796655751480127,
-  "price": "352.4",
-  "volume": 100,
-  "close": "352.4",
-  "open": "350.12",
-  "high": "353.05",
-  "low": "349.8",
-  "updates_last": true,
-  "odd_lot": false,
-  "session": "Regular",
-  "ext_close": null,
+  "datetime": 1796890930465530,
+  "price": "351.3026",
+  "volume": 1,
+  "close": "349.02",
+  "odd_lot": true,
+  "updates_last": false,
+  "trade_cond": 27,
+  "session": "Overnight",
+  "ext_close": "351.1462",
   ...
 }
 
 ```
-
-**TickFull**
-
-將 `quote_type` 改為 `"TickFull"` 即可，事件同樣以 `tick_stk_us` 送出。取消訂閱時請帶相同的 `quote_type`，`Tick` 與 `TickFull` 是兩個獨立的訂閱。
 
 ### 屬性
 

@@ -2381,7 +2381,7 @@ quote_type:    訂閱類型 {Tick, TickFull, BidAsk}
 </ul>
 </div>
 <h2 id="tick">Tick<a class="headerlink" href="#tick" title="Permanent link">&para;</a></h2>
-<p>美股成交有兩種訂閱類型，兩者回傳的資料型別都是 <code>UsTick</code>、欄位相同，差別在推送的成交範圍：</p>
+<p>美股成交有兩種訂閱類型，兩者資料型別都是 <code>UsTick</code>、欄位相同，差別在推送的成交範圍：</p>
 <table>
 <thead>
 <tr>
@@ -2391,29 +2391,26 @@ quote_type:    訂閱類型 {Tick, TickFull, BidAsk}
 </thead>
 <tbody>
 <tr>
-<td><code>QuoteType.Tick</code>（預設）</td>
-<td>精簡成交：正規盤會更新最新價的成交（<code>updates_last=True</code>），以及盤前、盤後、夜盤的整股成交（<code>updates_last=False</code>）</td>
+<td><code>Tick</code>（預設）</td>
+<td>盤前、盤後、夜盤的整股成交（<code>updates_last=False</code>）及正規盤會更新最新價的成交（<code>updates_last=True</code>）</td>
 </tr>
 <tr>
-<td><code>QuoteType.TickFull</code></td>
-<td>完整成交：另含零股、特殊條件與只更新量的成交</td>
+<td><code>TickFull</code></td>
+<td>含零股、特殊條件與單純更新量的成交</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition tip">
-<p class="admonition-title">Tick 與 TickFull 該選哪一個？</p>
+<div class="admonition note">
 <ul>
-<li>一般看盤、策略使用 <code>Tick</code> 即可。熱門股的 <code>Tick</code> 訊息量約只有 <code>TickFull</code> 的兩成（美股成交多數是零股）。</li>
 <li><code>Tick</code> 雖然不送零股，但 <code>total_volume</code>、<code>total_amount</code> 等累計欄位仍是完整的（已包含零股）。</li>
-<li>需要每一筆零股或特殊條件成交時才使用 <code>TickFull</code>。</li>
 <li><strong>同一檔請擇一訂閱</strong>。兩者都訂閱時，重疊的成交會收到兩次，SDK 不會去除重複。</li>
 <li><code>Tick</code> 不送零股等成交，<code>serial_num</code> 會跳號，只能確認遞增，請勿用來偵測漏收。<code>TickFull</code> 與 <code>BidAsk</code> 共用同一組流水號，兩者都訂閱時合起來才會連號。</li>
 </ul>
 </div>
+<h3 id="tick_1">Tick<a class="headerlink" href="#tick_1" title="Permanent link">&para;</a></h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Python</label><label for="__tabbed_2_2">HTTP</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<h4 id="tick_1">Tick<a class="headerlink" href="#tick_1" title="Permanent link">&para;</a></h4>
 <div class="admonition info">
 <p class="admonition-title">In</p>
 <div class="highlight"><pre><span></span><code><span class="n">contract</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;AAPL&quot;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">&quot;US&quot;</span><span class="p">)</span>
@@ -2431,13 +2428,100 @@ quote_type:    訂閱類型 {Tick, TickFull, BidAsk}
 </div>
 <div class="admonition done">
 <p class="admonition-title">Out</p>
-<div class="highlight"><pre><span></span><code><span class="n">UsTick</span><span class="p">(</span><span class="n">code</span><span class="o">=</span><span class="s1">&#39;AAPL&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=&lt;</span><span class="n">Exchange</span><span class="o">.</span><span class="n">NASDAQ</span><span class="p">:</span> <span class="s1">&#39;NASDAQ&#39;</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">datetime</span><span class="o">=</span><span class="s1">&#39;2026-12-07T15:02:31.482913Z&#39;</span><span class="p">,</span> <span class="n">price</span><span class="o">=</span><span class="mf">352.4</span><span class="p">,</span> <span class="n">volume</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="mf">352.4</span><span class="p">,</span> <span class="n">odd_lot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">updates_last</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">trade_cond</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">session</span><span class="o">=&lt;</span><span class="n">UsTradingSession</span><span class="o">.</span><span class="n">Regular</span><span class="p">:</span> <span class="s1">&#39;Regular&#39;</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">ext_close</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">UsTick</span><span class="p">(</span>
+    <span class="n">code</span><span class="o">=</span><span class="s1">&#39;AAPL&#39;</span><span class="p">,</span> 
+    <span class="n">exchange</span><span class="o">=&lt;</span><span class="n">Exchange</span><span class="o">.</span><span class="n">NASDAQ</span><span class="p">:</span> <span class="s1">&#39;NASDAQ&#39;</span><span class="o">&gt;</span><span class="p">,</span> 
+    <span class="n">datetime</span><span class="o">=</span><span class="s1">&#39;2026-12-10T08:27:08.117100Z&#39;</span><span class="p">,</span> 
+    <span class="n">price</span><span class="o">=</span><span class="mf">347.8</span><span class="p">,</span> 
+    <span class="n">volume</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> 
+    <span class="n">close</span><span class="o">=</span><span class="mf">352.27</span><span class="p">,</span> 
+    <span class="n">odd_lot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> 
+    <span class="n">updates_last</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> 
+    <span class="n">trade_cond</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> 
+    <span class="n">session</span><span class="o">=&lt;</span><span class="n">UsTradingSession</span><span class="o">.</span><span class="n">Overnight</span><span class="p">:</span> <span class="s1">&#39;Overnight&#39;</span><span class="o">&gt;</span><span class="p">,</span> 
+    <span class="n">ext_close</span><span class="o">=</span><span class="mf">347.8</span>
+    <span class="p">)</span>
 </code></pre></div>
 </div>
-<h4 id="tickfull">TickFull<a class="headerlink" href="#tickfull" title="Permanent link">&para;</a></h4>
+</div>
+<div class="tabbed-block">
+<p><strong>Tick</strong></p>
 <div class="admonition info">
 <p class="admonition-title">In</p>
-<div class="highlight"><pre><span></span><code><span class="n">contract</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;AAPL&quot;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">&quot;US&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># 訂閱</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/v1/stream/subscribe<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{</span>
+<span class="s1">    &quot;security_type&quot;: &quot;STK&quot;,</span>
+<span class="s1">    &quot;exchange&quot;: &quot;NASDAQ&quot;,</span>
+<span class="s1">    &quot;code&quot;: &quot;NVDA&quot;,</span>
+<span class="s1">    &quot;quote_type&quot;: &quot;Tick&quot;</span>
+<span class="s1">  }&#39;</span>
+
+<span class="c1"># 開 SSE 收 tick（Ctrl+C 結束）</span>
+curl<span class="w"> </span>-N<span class="w"> </span>http://localhost:8080/api/v1/stream/data/tick_stk_us
+
+<span class="c1"># 取消訂閱</span>
+<span class="c1"># curl -X POST http://localhost:8080/api/v1/stream/unsubscribe \</span>
+<span class="c1">#   -H &#39;Content-Type: application/json&#39; \</span>
+<span class="c1">#   -d &#39;{</span>
+<span class="c1">#     &quot;security_type&quot;: &quot;STK&quot;,</span>
+<span class="c1">#     &quot;exchange&quot;: &quot;NASDAQ&quot;,</span>
+<span class="c1">#     &quot;code&quot;: &quot;NVDA&quot;,</span>
+<span class="c1">#     &quot;quote_type&quot;: &quot;Tick&quot;</span>
+<span class="c1">#   }&#39;</span>
+</code></pre></div>
+</div>
+<div class="admonition done">
+<p class="admonition-title">Out</p>
+<div class="highlight"><pre><span></span><code>event:tick_stk_us
+data:{
+  &quot;exchange&quot;: &quot;NASDAQ&quot;,
+  &quot;code&quot;: &quot;NVDA&quot;,
+  &quot;datetime&quot;: 1796891802907590,
+  &quot;exchange_datetime&quot;: 1796891802907000,
+  &quot;price&quot;: &quot;132.75&quot;,
+  &quot;volume&quot;: 100,
+  &quot;close&quot;: &quot;132.82&quot;,
+  &quot;open&quot;: null,
+  &quot;high&quot;: null,
+  &quot;low&quot;: null,
+  &quot;avg_price&quot;: &quot;132.611291196&quot;,
+  &quot;amount&quot;: &quot;13275&quot;,
+  &quot;total_amount&quot;: &quot;549462179&quot;,
+  &quot;total_volume&quot;: 6011281,
+  &quot;tick_type&quot;: 0,
+  &quot;chg_type&quot;: 0,
+  &quot;price_chg&quot;: &quot;0&quot;,
+  &quot;pct_chg&quot;: &quot;0&quot;,
+  &quot;bid_side_total_vol&quot;: 0,
+  &quot;ask_side_total_vol&quot;: 0,
+  &quot;bid_side_total_cnt&quot;: 0,
+  &quot;ask_side_total_cnt&quot;: 0,
+  &quot;odd_lot&quot;: false,
+  &quot;updates_last&quot;: false,
+  &quot;trade_cond&quot;: 20,
+  &quot;ext_trade_cond&quot;: 2000,
+  &quot;session&quot;: &quot;Overnight&quot;,
+  &quot;market_phase&quot;: 2,
+  &quot;tradable_status&quot;: 1,
+  &quot;ext_close&quot;: &quot;132.75&quot;,
+  &quot;ext_high&quot;: &quot;135.26&quot;,
+  &quot;ext_low&quot;: &quot;130.8773&quot;,
+  &quot;serial_num&quot;: 158559
+}
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<h3 id="tickfull">TickFull<a class="headerlink" href="#tickfull" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Python</label><label for="__tabbed_3_2">HTTP</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="admonition info">
+<p class="admonition-title">In</p>
+<div class="highlight"><pre><span></span><code><span class="n">contract</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">contracts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;TSLA&quot;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="s2">&quot;US&quot;</span><span class="p">)</span>
 <span class="n">api</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span>
     <span class="n">contract</span><span class="p">,</span>
 <span class="hll">    <span class="n">quote_type</span><span class="o">=</span><span class="n">sj</span><span class="o">.</span><span class="n">QuoteType</span><span class="o">.</span><span class="n">TickFull</span><span class="p">,</span>
@@ -2452,7 +2536,19 @@ quote_type:    訂閱類型 {Tick, TickFull, BidAsk}
 </div>
 <div class="admonition done">
 <p class="admonition-title">Out</p>
-<div class="highlight"><pre><span></span><code><span class="n">UsTick</span><span class="p">(</span><span class="n">code</span><span class="o">=</span><span class="s1">&#39;AAPL&#39;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=&lt;</span><span class="n">Exchange</span><span class="o">.</span><span class="n">NASDAQ</span><span class="p">:</span> <span class="s1">&#39;NASDAQ&#39;</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">datetime</span><span class="o">=</span><span class="s1">&#39;2026-12-07T15:02:31.517046Z&#39;</span><span class="p">,</span> <span class="n">price</span><span class="o">=</span><span class="mf">352.41</span><span class="p">,</span> <span class="n">volume</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="mf">352.4</span><span class="p">,</span> <span class="n">odd_lot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">updates_last</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">trade_cond</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">session</span><span class="o">=&lt;</span><span class="n">UsTradingSession</span><span class="o">.</span><span class="n">Regular</span><span class="p">:</span> <span class="s1">&#39;Regular&#39;</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">ext_close</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">UsTick</span><span class="p">(</span>
+    <span class="n">code</span><span class="o">=</span><span class="s1">&#39;TSLA&#39;</span><span class="p">,</span> 
+    <span class="n">exchange</span><span class="o">=&lt;</span><span class="n">Exchange</span><span class="o">.</span><span class="n">NASDAQ</span><span class="p">:</span> <span class="s1">&#39;NASDAQ&#39;</span><span class="o">&gt;</span><span class="p">,</span> 
+    <span class="n">datetime</span><span class="o">=</span><span class="s1">&#39;2026-12-10T08:22:10.465530Z&#39;</span><span class="p">,</span> 
+    <span class="n">price</span><span class="o">=</span><span class="mf">351.3026</span><span class="p">,</span> 
+    <span class="n">volume</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> 
+    <span class="n">close</span><span class="o">=</span><span class="mf">349.02</span><span class="p">,</span> 
+    <span class="n">odd_lot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> 
+    <span class="n">updates_last</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> 
+    <span class="n">trade_cond</span><span class="o">=</span><span class="mi">27</span><span class="p">,</span> 
+    <span class="n">session</span><span class="o">=&lt;</span><span class="n">UsTradingSession</span><span class="o">.</span><span class="n">Overnight</span><span class="p">:</span> <span class="s1">&#39;Overnight&#39;</span><span class="o">&gt;</span><span class="p">,</span> 
+    <span class="n">ext_close</span><span class="o">=</span><span class="mf">351.1462</span>
+    <span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="admonition tip">
@@ -2461,7 +2557,7 @@ quote_type:    訂閱類型 {Tick, TickFull, BidAsk}
 </div>
 </div>
 <div class="tabbed-block">
-<p><strong>Tick</strong></p>
+<p><strong>TickFull</strong></p>
 <div class="admonition info">
 <p class="admonition-title">In</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># 訂閱</span>
@@ -2470,8 +2566,8 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{</span>
 <span class="s1">    &quot;security_type&quot;: &quot;STK&quot;,</span>
 <span class="s1">    &quot;exchange&quot;: &quot;NASDAQ&quot;,</span>
-<span class="s1">    &quot;code&quot;: &quot;AAPL&quot;,</span>
-<span class="s1">    &quot;quote_type&quot;: &quot;Tick&quot;</span>
+<span class="s1">    &quot;code&quot;: &quot;TSLA&quot;,</span>
+<span class="s1">    &quot;quote_type&quot;: &quot;TickFull&quot;</span>
 <span class="s1">  }&#39;</span>
 
 <span class="c1"># 開 SSE 收 tick（Ctrl+C 結束）</span>
@@ -2483,8 +2579,8 @@ curl<span class="w"> </span>-N<span class="w"> </span>http://localhost:8080/api/
 <span class="c1">#   -d &#39;{</span>
 <span class="c1">#     &quot;security_type&quot;: &quot;STK&quot;,</span>
 <span class="c1">#     &quot;exchange&quot;: &quot;NASDAQ&quot;,</span>
-<span class="c1">#     &quot;code&quot;: &quot;AAPL&quot;,</span>
-<span class="c1">#     &quot;quote_type&quot;: &quot;Tick&quot;</span>
+<span class="c1">#     &quot;code&quot;: &quot;TSLA&quot;,</span>
+<span class="c1">#     &quot;quote_type&quot;: &quot;TickFull&quot;</span>
 <span class="c1">#   }&#39;</span>
 </code></pre></div>
 </div>
@@ -2492,26 +2588,21 @@ curl<span class="w"> </span>-N<span class="w"> </span>http://localhost:8080/api/
 <p class="admonition-title">Out</p>
 <div class="highlight"><pre><span></span><code>event:tick_stk_us
 data:{
-  &quot;code&quot;: &quot;AAPL&quot;,
+  &quot;code&quot;: &quot;TSLA&quot;,
   &quot;exchange&quot;: &quot;NASDAQ&quot;,
-  &quot;datetime&quot;: 1796655751482913,
-  &quot;exchange_datetime&quot;: 1796655751480127,
-  &quot;price&quot;: &quot;352.4&quot;,
-  &quot;volume&quot;: 100,
-  &quot;close&quot;: &quot;352.4&quot;,
-  &quot;open&quot;: &quot;350.12&quot;,
-  &quot;high&quot;: &quot;353.05&quot;,
-  &quot;low&quot;: &quot;349.8&quot;,
-  &quot;updates_last&quot;: true,
-  &quot;odd_lot&quot;: false,
-  &quot;session&quot;: &quot;Regular&quot;,
-  &quot;ext_close&quot;: null,
+  &quot;datetime&quot;: 1796890930465530,
+  &quot;price&quot;: &quot;351.3026&quot;,
+  &quot;volume&quot;: 1,
+  &quot;close&quot;: &quot;349.02&quot;,
+  &quot;odd_lot&quot;: true,
+  &quot;updates_last&quot;: false,
+  &quot;trade_cond&quot;: 27,
+  &quot;session&quot;: &quot;Overnight&quot;,
+  &quot;ext_close&quot;: &quot;351.1462&quot;,
   ...
 }
 </code></pre></div>
 </div>
-<p><strong>TickFull</strong></p>
-<p>將 <code>quote_type</code> 改為 <code>"TickFull"</code> 即可，事件同樣以 <code>tick_stk_us</code> 送出。取消訂閱時請帶相同的 <code>quote_type</code>，<code>Tick</code> 與 <code>TickFull</code> 是兩個獨立的訂閱。</p>
 </div>
 </div>
 </div>
@@ -2561,7 +2652,7 @@ data:{
 </div>
 <h2 id="bidask">BidAsk<a class="headerlink" href="#bidask" title="Permanent link">&para;</a></h2>
 <p>美股 BidAsk 僅提供<strong>最佳一檔</strong>買賣價量（以長度為 1 的 list 呈現）。</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Python</label><label for="__tabbed_3_2">HTTP</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Python</label><label for="__tabbed_4_2">HTTP</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="admonition info">
@@ -2662,7 +2753,7 @@ data:{
 </div>
 <h2 id="halt">交易暫停（Halt）<a class="headerlink" href="#halt" title="Permanent link">&para;</a></h2>
 <p>美股盤中可能因 LULD 波動暫停、新聞、監管或全市場熔斷而暫停交易。暫停事件<strong>不在</strong> Tick／BidAsk 內，需另外訂閱美股暫停事件（單一訂閱即涵蓋所有美股的個股與全市場事件）。</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Python</label><label for="__tabbed_4_2">HTTP</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Python</label><label for="__tabbed_5_2">HTTP</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="admonition info">
