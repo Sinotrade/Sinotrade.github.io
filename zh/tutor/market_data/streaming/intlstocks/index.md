@@ -1,10 +1,4 @@
-美國證券即時行情訂閱方式與台股相同，利用訂閱[商品檔](../../../contract/)的方式即可開始接收即時行情。
-
-注意事項
-
-- 美股即時行情自 `shioaji 1.8.0` 起提供。
-- 時間欄位皆為 **UTC**，如需美東時間請自行轉換為 `America/New_York`。
-- 美股行情照資料源原樣轉送。
+美國證券即時行情訂閱方式與台股相同，利用訂閱[商品檔](../../../contract/)的方式即可開始接收即時行情。美股即時行情自 `shioaji 1.8.0` 起提供。
 
 Subscribe
 
@@ -26,6 +20,37 @@ contract:     要訂閱的美股商品檔（由 api.contracts.get(code, region="
 quote_type:   訂閱類型 {'tick', 'tick_full', 'bid_ask'}
 
 ```
+
+Subscribe
+
+```
+$ shioaji data stream --help
+
+Stream real-time market data (SSE, Ctrl+C to stop)
+
+Usage: shioaji data stream [OPTIONS] --code <CODE>
+
+Options:
+      --code <CODE>                   Security code (e.g. 2330, TXFR1)
+      --quote-type <QUOTE_TYPE>       Quote type: tick, bid_ask, quote [default: tick]
+      --security-type <SECURITY_TYPE> Security type: STK, FUT, OPT, IND [default: STK]
+      --intraday-odd                  Include intraday odd lot trades
+
+```
+
+Quote Parameters:
+
+```
+--code:          要訂閱的商品代碼（例如 2330、TXFR1）
+--quote-type:    訂閱類型 {tick, bid_ask, quote}，預設 tick
+--security-type: 商品類型 {STK, FUT, OPT, IND}，預設 STK
+--intraday-odd:  盤中零股（flag，加上即啟用）
+
+```
+
+CLI
+
+`shioaji data stream` 的 `--quote-type` 雖可帶 `tick_full`，但沒有 `--region` 參數可指定美股商品，建議使用 Python 或 HTTP 訂閱美股行情。
 
 Subscribe
 
@@ -52,17 +77,10 @@ quote_type:    訂閱類型 {Tick, TickFull, BidAsk}
 
 ```
 
-SSE 資料格式
+注意事項
 
-SSE 事件中的 `datetime`、`exchange_datetime` 為 epoch 微秒（UTC）整數，價格類欄位為字串，`session` 為盤別名稱字串。
-
-SSE 端點
-
-美股事件可由聚合串流 `GET /api/v1/stream/data` 接收（事件名稱為 `tick_stk_us`、`bidask_stk_us`、`halt_stk_us`）， 或使用個別端點 `/api/v1/stream/data/tick_stk_us`、`/api/v1/stream/data/bidask_stk_us`、`/api/v1/stream/data/halt_stk_us`。
-
-CLI
-
-`shioaji data stream` 的 `--quote-type` 雖可帶 `tick_full`，但沒有 `--region` 參數可指定美股商品，建議使用 Python 或 HTTP 訂閱美股行情。
+- 時間欄位皆為 **UTC**，如需美東時間請自行轉換為 `America/New_York`。
+- 美股行情照資料源原樣轉送。
 
 ## Tick
 

@@ -2297,16 +2297,8 @@
 
   <h1>海外證券</h1>
 
-<p>美國證券即時行情訂閱方式與台股相同，利用訂閱<a href="../../../contract/">商品檔</a>的方式即可開始接收即時行情。</p>
-<div class="admonition warning">
-<p class="admonition-title">注意事項</p>
-<ul>
-<li>美股即時行情自 <code>shioaji 1.8.0</code> 起提供。</li>
-<li>時間欄位皆為 <strong>UTC</strong>，如需美東時間請自行轉換為 <code>America/New_York</code>。</li>
-<li>美股行情照資料源原樣轉送。</li>
-</ul>
-</div>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">HTTP</label></div>
+<p>美國證券即時行情訂閱方式與台股相同，利用訂閱<a href="../../../contract/">商品檔</a>的方式即可開始接收即時行情。美股即時行情自 <code>shioaji 1.8.0</code> 起提供。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">CLI</label><label for="__tabbed_1_3">HTTP</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="admonition example">
@@ -2330,6 +2322,35 @@ quote_type:   訂閱類型 {&#39;tick&#39;, &#39;tick_full&#39;, &#39;bid_ask&#3
 <div class="tabbed-block">
 <div class="admonition example">
 <p class="admonition-title">Subscribe</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>shioaji<span class="w"> </span>data<span class="w"> </span>stream<span class="w"> </span>--help
+
+Stream<span class="w"> </span>real-time<span class="w"> </span>market<span class="w"> </span>data<span class="w"> </span><span class="o">(</span>SSE,<span class="w"> </span>Ctrl+C<span class="w"> </span>to<span class="w"> </span>stop<span class="o">)</span>
+
+Usage:<span class="w"> </span>shioaji<span class="w"> </span>data<span class="w"> </span>stream<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>--code<span class="w"> </span>&lt;CODE&gt;
+
+Options:
+<span class="w">      </span>--code<span class="w"> </span>&lt;CODE&gt;<span class="w">                   </span>Security<span class="w"> </span>code<span class="w"> </span><span class="o">(</span>e.g.<span class="w"> </span><span class="m">2330</span>,<span class="w"> </span>TXFR1<span class="o">)</span>
+<span class="w">      </span>--quote-type<span class="w"> </span>&lt;QUOTE_TYPE&gt;<span class="w">       </span>Quote<span class="w"> </span>type:<span class="w"> </span>tick,<span class="w"> </span>bid_ask,<span class="w"> </span>quote<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>tick<span class="o">]</span>
+<span class="w">      </span>--security-type<span class="w"> </span>&lt;SECURITY_TYPE&gt;<span class="w"> </span>Security<span class="w"> </span>type:<span class="w"> </span>STK,<span class="w"> </span>FUT,<span class="w"> </span>OPT,<span class="w"> </span>IND<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>STK<span class="o">]</span>
+<span class="w">      </span>--intraday-odd<span class="w">                  </span>Include<span class="w"> </span>intraday<span class="w"> </span>odd<span class="w"> </span>lot<span class="w"> </span>trades
+</code></pre></div>
+</div>
+<div class="admonition done">
+<p class="admonition-title">Quote Parameters:</p>
+<div class="highlight"><pre><span></span><code>--code:          要訂閱的商品代碼（例如 2330、TXFR1）
+--quote-type:    訂閱類型 {tick, bid_ask, quote}，預設 tick
+--security-type: 商品類型 {STK, FUT, OPT, IND}，預設 STK
+--intraday-odd:  盤中零股（flag，加上即啟用）
+</code></pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">CLI</p>
+</div>
+<p><code>shioaji data stream</code> 的 <code>--quote-type</code> 雖可帶 <code>tick_full</code>，但沒有 <code>--region</code> 參數可指定美股商品，建議使用 Python 或 HTTP 訂閱美股行情。</p>
+</div>
+<div class="tabbed-block">
+<div class="admonition example">
+<p class="admonition-title">Subscribe</p>
 <div class="highlight"><pre><span></span><code><span class="err">POST /api/v1/stream/subscribe</span>
 <span class="err">Content-Type: application/json</span>
 
@@ -2349,21 +2370,15 @@ code:          商品代碼（例如 AAPL）
 quote_type:    訂閱類型 {Tick, TickFull, BidAsk}
 </code></pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">SSE 資料格式</p>
-<p>SSE 事件中的 <code>datetime</code>、<code>exchange_datetime</code> 為 epoch 微秒（UTC）整數，價格類欄位為字串，<code>session</code> 為盤別名稱字串。</p>
-</div>
-<div class="admonition note">
-<p class="admonition-title">SSE 端點</p>
-<p>美股事件可由聚合串流 <code>GET /api/v1/stream/data</code> 接收（事件名稱為 <code>tick_stk_us</code>、<code>bidask_stk_us</code>、<code>halt_stk_us</code>），
-或使用個別端點 <code>/api/v1/stream/data/tick_stk_us</code>、<code>/api/v1/stream/data/bidask_stk_us</code>、<code>/api/v1/stream/data/halt_stk_us</code>。</p>
 </div>
 </div>
 </div>
-</div>
-<div class="admonition note">
-<p class="admonition-title">CLI</p>
-<p><code>shioaji data stream</code> 的 <code>--quote-type</code> 雖可帶 <code>tick_full</code>，但沒有 <code>--region</code> 參數可指定美股商品，建議使用 Python 或 HTTP 訂閱美股行情。</p>
+<div class="admonition warning">
+<p class="admonition-title">注意事項</p>
+<ul>
+<li>時間欄位皆為 <strong>UTC</strong>，如需美東時間請自行轉換為 <code>America/New_York</code>。</li>
+<li>美股行情照資料源原樣轉送。</li>
+</ul>
 </div>
 <h2 id="tick">Tick<a class="headerlink" href="#tick" title="Permanent link">&para;</a></h2>
 <p>美股成交有兩種訂閱類型，兩者回傳的資料型別都是 <code>UsTick</code>、欄位相同，差別在推送的成交範圍：</p>

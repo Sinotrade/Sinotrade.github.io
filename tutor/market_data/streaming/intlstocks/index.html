@@ -2297,16 +2297,8 @@
 
   <h1>Foreign Securities</h1>
 
-<p>US Securities works the same way as for Taiwan stocks. It is only delivered during trading hours. Subscribe a <a href="../../../contract/">contract</a> to start receiving real-time market data.</p>
-<div class="admonition warning">
-<p class="admonition-title">Notes</p>
-<ul>
-<li>US real-time market data is available from <code>shioaji 1.8.0</code>.</li>
-<li>All time fields are <strong>UTC</strong>. Convert to <code>America/New_York</code> yourself if you need US Eastern time.</li>
-<li>US quotes are forwarded exactly as the data source sends them.</li>
-</ul>
-</div>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">HTTP</label></div>
+<p>US Securities works the same way as for Taiwan stocks. It is only delivered during trading hours. Subscribe a <a href="../../../contract/">contract</a> to start receiving real-time market data. Market data is available from <code>shioaji 1.8.0</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">CLI</label><label for="__tabbed_1_3">HTTP</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="admonition example">
@@ -2330,6 +2322,35 @@ quote_type:   quote type {&#39;tick&#39;, &#39;tick_full&#39;, &#39;bid_ask&#39;
 <div class="tabbed-block">
 <div class="admonition example">
 <p class="admonition-title">Subscribe</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>shioaji<span class="w"> </span>data<span class="w"> </span>stream<span class="w"> </span>--help
+
+Stream<span class="w"> </span>real-time<span class="w"> </span>market<span class="w"> </span>data<span class="w"> </span><span class="o">(</span>SSE,<span class="w"> </span>Ctrl+C<span class="w"> </span>to<span class="w"> </span>stop<span class="o">)</span>
+
+Usage:<span class="w"> </span>shioaji<span class="w"> </span>data<span class="w"> </span>stream<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>--code<span class="w"> </span>&lt;CODE&gt;
+
+Options:
+<span class="w">      </span>--code<span class="w"> </span>&lt;CODE&gt;<span class="w">                   </span>Security<span class="w"> </span>code<span class="w"> </span><span class="o">(</span>e.g.<span class="w"> </span><span class="m">2330</span>,<span class="w"> </span>TXFR1<span class="o">)</span>
+<span class="w">      </span>--quote-type<span class="w"> </span>&lt;QUOTE_TYPE&gt;<span class="w">       </span>Quote<span class="w"> </span>type:<span class="w"> </span>tick,<span class="w"> </span>bid_ask,<span class="w"> </span>quote<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>tick<span class="o">]</span>
+<span class="w">      </span>--security-type<span class="w"> </span>&lt;SECURITY_TYPE&gt;<span class="w"> </span>Security<span class="w"> </span>type:<span class="w"> </span>STK,<span class="w"> </span>FUT,<span class="w"> </span>OPT,<span class="w"> </span>IND<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>STK<span class="o">]</span>
+<span class="w">      </span>--intraday-odd<span class="w">                  </span>Include<span class="w"> </span>intraday<span class="w"> </span>odd<span class="w"> </span>lot<span class="w"> </span>trades
+</code></pre></div>
+</div>
+<div class="admonition done">
+<p class="admonition-title">Quote Parameters:</p>
+<div class="highlight"><pre><span></span><code>--code:          Security code to subscribe (e.g. 2330, TXFR1)
+--quote-type:    Subscription type {tick, bid_ask, quote}, default tick
+--security-type: Security type {STK, FUT, OPT, IND}, default STK
+--intraday-odd:  Intraday odd lot (flag, enable when present)
+</code></pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">CLI</p>
+</div>
+<p><code>shioaji data stream</code> accepts <code>--quote-type tick_full</code>, but it has no <code>--region</code> option to select a US contract. Use Python or HTTP to subscribe to US quotes.</p>
+</div>
+<div class="tabbed-block">
+<div class="admonition example">
+<p class="admonition-title">Subscribe</p>
 <div class="highlight"><pre><span></span><code><span class="err">POST /api/v1/stream/subscribe</span>
 <span class="err">Content-Type: application/json</span>
 
@@ -2349,21 +2370,15 @@ code:          security code (e.g. AAPL)
 quote_type:    quote type {Tick, TickFull, BidAsk}
 </code></pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">SSE data format</p>
-<p>In SSE events, <code>datetime</code> and <code>exchange_datetime</code> are integer epoch microseconds (UTC), price fields are strings, and <code>session</code> is the session name as a string.</p>
-</div>
-<div class="admonition note">
-<p class="admonition-title">SSE endpoints</p>
-<p>US events can be received on the aggregate stream <code>GET /api/v1/stream/data</code> (event names <code>tick_stk_us</code>, <code>bidask_stk_us</code>, <code>halt_stk_us</code>),
-or on the dedicated endpoints <code>/api/v1/stream/data/tick_stk_us</code>, <code>/api/v1/stream/data/bidask_stk_us</code> and <code>/api/v1/stream/data/halt_stk_us</code>.</p>
 </div>
 </div>
 </div>
-</div>
-<div class="admonition note">
-<p class="admonition-title">CLI</p>
-<p><code>shioaji data stream</code> accepts <code>--quote-type tick_full</code>, but it has no <code>--region</code> option to select a US contract. Use Python or HTTP to subscribe to US quotes.</p>
+<div class="admonition warning">
+<p class="admonition-title">Notes</p>
+<ul>
+<li>All time fields are <strong>UTC</strong>. Convert to <code>America/New_York</code> yourself if you need US Eastern time.</li>
+<li>US quotes are forwarded exactly as the data source sends them.</li>
+</ul>
 </div>
 <h2 id="tick">Tick<a class="headerlink" href="#tick" title="Permanent link">&para;</a></h2>
 <p>US trades come in two quote types. Both return the <code>UsTick</code> type with the same fields; they differ in which trades are pushed:</p>

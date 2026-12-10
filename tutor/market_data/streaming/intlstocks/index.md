@@ -1,10 +1,4 @@
-US Securities works the same way as for Taiwan stocks. It is only delivered during trading hours. Subscribe a [contract](../../../contract/) to start receiving real-time market data.
-
-Notes
-
-- US real-time market data is available from `shioaji 1.8.0`.
-- All time fields are **UTC**. Convert to `America/New_York` yourself if you need US Eastern time.
-- US quotes are forwarded exactly as the data source sends them.
+US Securities works the same way as for Taiwan stocks. It is only delivered during trading hours. Subscribe a [contract](../../../contract/) to start receiving real-time market data. Market data is available from `shioaji 1.8.0`.
 
 Subscribe
 
@@ -26,6 +20,37 @@ contract:     US contract to subscribe (from api.contracts.get(code, region="US"
 quote_type:   quote type {'tick', 'tick_full', 'bid_ask'}
 
 ```
+
+Subscribe
+
+```
+$ shioaji data stream --help
+
+Stream real-time market data (SSE, Ctrl+C to stop)
+
+Usage: shioaji data stream [OPTIONS] --code <CODE>
+
+Options:
+      --code <CODE>                   Security code (e.g. 2330, TXFR1)
+      --quote-type <QUOTE_TYPE>       Quote type: tick, bid_ask, quote [default: tick]
+      --security-type <SECURITY_TYPE> Security type: STK, FUT, OPT, IND [default: STK]
+      --intraday-odd                  Include intraday odd lot trades
+
+```
+
+Quote Parameters:
+
+```
+--code:          Security code to subscribe (e.g. 2330, TXFR1)
+--quote-type:    Subscription type {tick, bid_ask, quote}, default tick
+--security-type: Security type {STK, FUT, OPT, IND}, default STK
+--intraday-odd:  Intraday odd lot (flag, enable when present)
+
+```
+
+CLI
+
+`shioaji data stream` accepts `--quote-type tick_full`, but it has no `--region` option to select a US contract. Use Python or HTTP to subscribe to US quotes.
 
 Subscribe
 
@@ -52,17 +77,10 @@ quote_type:    quote type {Tick, TickFull, BidAsk}
 
 ```
 
-SSE data format
+Notes
 
-In SSE events, `datetime` and `exchange_datetime` are integer epoch microseconds (UTC), price fields are strings, and `session` is the session name as a string.
-
-SSE endpoints
-
-US events can be received on the aggregate stream `GET /api/v1/stream/data` (event names `tick_stk_us`, `bidask_stk_us`, `halt_stk_us`), or on the dedicated endpoints `/api/v1/stream/data/tick_stk_us`, `/api/v1/stream/data/bidask_stk_us` and `/api/v1/stream/data/halt_stk_us`.
-
-CLI
-
-`shioaji data stream` accepts `--quote-type tick_full`, but it has no `--region` option to select a US contract. Use Python or HTTP to subscribe to US quotes.
+- All time fields are **UTC**. Convert to `America/New_York` yourself if you need US Eastern time.
+- US quotes are forwarded exactly as the data source sends them.
 
 ## Tick
 
