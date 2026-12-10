@@ -26,7 +26,7 @@
     
     
       
-        <title>Intl Stocks - Shioaji - Taiwan's Leading Cross Platform Trading API</title>
+        <title>Foreign Securities - Shioaji - Taiwan's Leading Cross Platform Trading API</title>
       
     
     
@@ -141,7 +141,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Intl Stocks
+              Foreign Securities
             
           </span>
         </div>
@@ -877,7 +877,7 @@
   
   
   <span class="md-ellipsis">
-    Intl Stocks
+    Foreign Securities
     
   </span>
   
@@ -890,7 +890,7 @@
   
   
   <span class="md-ellipsis">
-    Intl Stocks
+    Foreign Securities
     
   </span>
   
@@ -2295,18 +2295,15 @@
 
 
 
-  <h1>Intl Stocks</h1>
+  <h1>Foreign Securities</h1>
 
-<p>International real-time market data currently covers <strong>US stocks</strong> (NASDAQ, NYSE, BATS, TXSE). Subscribing works the same way as for Taiwan stocks: pass a US <a href="../../../contract/">contract</a> to <code>api.subscribe</code> to start receiving real-time market data.</p>
+<p>US Securities works the same way as for Taiwan stocks. It is only delivered during trading hours. Subscribe a <a href="../../../contract/">contract</a> to start receiving real-time market data.</p>
 <div class="admonition warning">
 <p class="admonition-title">Notes</p>
 <ul>
-<li>US real-time market data is available from <code>shioaji 1.8.0</code>. Update first with <code>pip install -U shioaji</code>.</li>
-<li>US real-time market data is <strong>only available in the production environment</strong>. The simulation (<code>simulation=True</code>) and test environments have no US quotes, so receiving nothing there does not mean your code is wrong.</li>
-<li>US stocks support only three quote types: <code>Tick</code>, <code>TickFull</code> and <code>BidAsk</code>. <code>Quote</code> and <code>intraday_odd</code> are not supported (subscribe <code>TickFull</code> for odd-lot trades).</li>
-<li>US quotes use their own callbacks (<code>on_tick_stk_us_v1</code>, <code>on_bidask_stk_us_v1</code>, <code>on_halt_stk_us_v1</code>) and never reach the Taiwan <code>on_tick_stk_v1</code> / <code>on_bidask_stk_v1</code>.</li>
+<li>US real-time market data is available from <code>shioaji 1.8.0</code>.</li>
 <li>All time fields are <strong>UTC</strong>. Convert to <code>America/New_York</code> yourself if you need US Eastern time.</li>
-<li>US quotes are forwarded exactly as the data source sends them; the SDK does not compute latency. The <code>freshness</code> and <code>stale</code> fields in <code>shioaji 1.8.0</code> will be removed in <code>1.8.1</code>, so do not use them. To judge how old the data is, see <a href="#time-and-trade-conditions">Time and Trade Conditions</a> below.</li>
+<li>US quotes are forwarded exactly as the data source sends them.</li>
 </ul>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">HTTP</label></div>

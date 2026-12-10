@@ -2297,16 +2297,13 @@
 
   <h1>海外證券</h1>
 
-<p>海外證券即時行情目前支援<strong>美國證券</strong>（NASDAQ、NYSE、BATS、TXSE）。訂閱方式與台股相同，使用 <code>api.subscribe</code> 帶入美股<a href="../../../contract/">商品檔</a>即可開始接收即時行情。</p>
+<p>美國證券即時行情訂閱方式與台股相同，利用訂閱<a href="../../../contract/">商品檔</a>的方式即可開始接收即時行情。</p>
 <div class="admonition warning">
 <p class="admonition-title">注意事項</p>
 <ul>
-<li>美股即時行情自 <code>shioaji 1.8.0</code> 起提供，請先以 <code>pip install -U shioaji</code> 更新版本。</li>
-<li>美股即時行情<strong>僅在正式環境提供</strong>，模擬環境（<code>simulation=True</code>）與測試環境沒有美股行情，收不到資料不代表程式有誤。</li>
-<li>美股僅支援 <code>Tick</code>、<code>TickFull</code>、<code>BidAsk</code> 三種訂閱類型，不支援 <code>Quote</code>，也不支援 <code>intraday_odd</code>（零股成交請改訂 <code>TickFull</code>）。</li>
-<li>美股行情使用獨立的 callback（<code>on_tick_stk_us_v1</code>、<code>on_bidask_stk_us_v1</code>、<code>on_halt_stk_us_v1</code>），不會進入台股的 <code>on_tick_stk_v1</code>、<code>on_bidask_stk_v1</code>。</li>
+<li>美股即時行情自 <code>shioaji 1.8.0</code> 起提供。</li>
 <li>時間欄位皆為 <strong>UTC</strong>，如需美東時間請自行轉換為 <code>America/New_York</code>。</li>
-<li>美股行情照資料源原樣轉送，SDK 不另外計算延遲。<code>shioaji 1.8.0</code> 的 <code>freshness</code>、<code>stale</code> 欄位將於 <code>1.8.1</code> 移除，請勿使用；要判斷資料新舊請參考下方<a href="#時間與成交條件">時間與成交條件</a>。</li>
+<li>美股行情照資料源原樣轉送。</li>
 </ul>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">HTTP</label></div>

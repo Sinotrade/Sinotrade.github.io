@@ -106,7 +106,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#version-v180-2026-11-26" class="md-skip">
+        <a href="#version-v181-2026-12-09" class="md-skip">
           Skip to content
         </a>
       
@@ -864,7 +864,7 @@
   
   
   <span class="md-ellipsis">
-    Intl Stocks
+    Foreign Securities
     
   </span>
   
@@ -1938,6 +1938,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#version-v181-2026-12-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      version: v1.8.1 (2026-12-09)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#version-v180-2026-11-26" class="md-nav__link">
     <span class="md-ellipsis">
       version: v1.8.0 (2026-11-26)
@@ -2058,15 +2067,6 @@
   <a href="#version-v174-2026-08-27" class="md-nav__link">
     <span class="md-ellipsis">
       version: v1.7.4 (2026-08-27)
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#version-v173-2026-08-20" class="md-nav__link">
-    <span class="md-ellipsis">
-      version: v1.7.3 (2026-08-20)
     </span>
   </a>
   
@@ -2127,6 +2127,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#version-v181-2026-12-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      version: v1.8.1 (2026-12-09)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#version-v180-2026-11-26" class="md-nav__link">
     <span class="md-ellipsis">
       version: v1.8.0 (2026-11-26)
@@ -2252,15 +2261,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#version-v173-2026-08-20" class="md-nav__link">
-    <span class="md-ellipsis">
-      version: v1.7.3 (2026-08-20)
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2279,6 +2279,19 @@
 
   <h1>Release Note</h1>
 
+<h2 id="version-v181-2026-12-09">version: v1.8.1 (2026-12-09)<a class="headerlink" href="#version-v181-2026-12-09" title="Permanent link">&para;</a></h2>
+<ul>
+<li>feat: US NASDAQ indices (contracts, snapshots, kbars); request indices with security_type IND</li>
+<li>feat: US orders can choose the settlement currency (USD / TWD)</li>
+<li>feat: simulation account_balance, margin, trading_limits, settlements and list_profit_loss_summary read the simulation account</li>
+<li>feat!: US quotes no longer carry SDK-computed freshness and stale fields</li>
+<li>fix: pre-market orders can be cancelled before their order number arrives</li>
+<li>fix: order and deal reports over vpn disconnecting</li>
+<li>fix: rejected orders without an order id no longer merge into one trade</li>
+<li>fix: the HTTP server health check reports unhealthy after the session is disconnected</li>
+</ul>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span> commit_id: 39d1ba3a</p>
+<p><img alt="⚡" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg" title=":zap:" /> release_at: 2026-12-09 14:34:34.962</p>
 <h2 id="version-v180-2026-11-26">version: v1.8.0 (2026-11-26)<a class="headerlink" href="#version-v180-2026-11-26" title="Permanent link">&para;</a></h2>
 <ul>
 <li>feat: support US stock trading, quotes, historical data and account queries</li>
@@ -2403,16 +2416,6 @@
 </ul>
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span> commit_id: c9878cde</p>
 <p><img alt="⚡" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg" title=":zap:" /> release_at: 2026-08-27 08:00:00.000</p>
-<h2 id="version-v173-2026-08-20">version: v1.7.3 (2026-08-20)<a class="headerlink" href="#version-v173-2026-08-20" title="Permanent link">&para;</a></h2>
-<ul>
-<li>feat: place combo orders with combo base contracts</li>
-<li>feat: realtime and historical market data for combo contracts</li>
-<li>feat: shortable info for stock contracts</li>
-<li>feat: support agent harness control</li>
-<li>fix: recover exhausted Solace sessions</li>
-</ul>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span> commit_id: 86b60cad</p>
-<p><img alt="⚡" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg" title=":zap:" /> release_at: 2026-08-20 08:00:00.000</p>
 
 
 

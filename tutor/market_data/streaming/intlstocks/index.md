@@ -1,13 +1,10 @@
-International real-time market data currently covers **US stocks** (NASDAQ, NYSE, BATS, TXSE). Subscribing works the same way as for Taiwan stocks: pass a US [contract](../../../contract/) to `api.subscribe` to start receiving real-time market data.
+US Securities works the same way as for Taiwan stocks. It is only delivered during trading hours. Subscribe a [contract](../../../contract/) to start receiving real-time market data.
 
 Notes
 
-- US real-time market data is available from `shioaji 1.8.0`. Update first with `pip install -U shioaji`.
-- US real-time market data is **only available in the production environment**. The simulation (`simulation=True`) and test environments have no US quotes, so receiving nothing there does not mean your code is wrong.
-- US stocks support only three quote types: `Tick`, `TickFull` and `BidAsk`. `Quote` and `intraday_odd` are not supported (subscribe `TickFull` for odd-lot trades).
-- US quotes use their own callbacks (`on_tick_stk_us_v1`, `on_bidask_stk_us_v1`, `on_halt_stk_us_v1`) and never reach the Taiwan `on_tick_stk_v1` / `on_bidask_stk_v1`.
+- US real-time market data is available from `shioaji 1.8.0`.
 - All time fields are **UTC**. Convert to `America/New_York` yourself if you need US Eastern time.
-- US quotes are forwarded exactly as the data source sends them; the SDK does not compute latency. The `freshness` and `stale` fields in `shioaji 1.8.0` will be removed in `1.8.1`, so do not use them. To judge how old the data is, see [Time and Trade Conditions](#time-and-trade-conditions) below.
+- US quotes are forwarded exactly as the data source sends them.
 
 Subscribe
 

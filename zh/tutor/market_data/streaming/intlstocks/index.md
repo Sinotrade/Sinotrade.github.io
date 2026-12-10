@@ -1,13 +1,10 @@
-海外證券即時行情目前支援**美國證券**（NASDAQ、NYSE、BATS、TXSE）。訂閱方式與台股相同，使用 `api.subscribe` 帶入美股[商品檔](../../../contract/)即可開始接收即時行情。
+美國證券即時行情訂閱方式與台股相同，利用訂閱[商品檔](../../../contract/)的方式即可開始接收即時行情。
 
 注意事項
 
-- 美股即時行情自 `shioaji 1.8.0` 起提供，請先以 `pip install -U shioaji` 更新版本。
-- 美股即時行情**僅在正式環境提供**，模擬環境（`simulation=True`）與測試環境沒有美股行情，收不到資料不代表程式有誤。
-- 美股僅支援 `Tick`、`TickFull`、`BidAsk` 三種訂閱類型，不支援 `Quote`，也不支援 `intraday_odd`（零股成交請改訂 `TickFull`）。
-- 美股行情使用獨立的 callback（`on_tick_stk_us_v1`、`on_bidask_stk_us_v1`、`on_halt_stk_us_v1`），不會進入台股的 `on_tick_stk_v1`、`on_bidask_stk_v1`。
+- 美股即時行情自 `shioaji 1.8.0` 起提供。
 - 時間欄位皆為 **UTC**，如需美東時間請自行轉換為 `America/New_York`。
-- 美股行情照資料源原樣轉送，SDK 不另外計算延遲。`shioaji 1.8.0` 的 `freshness`、`stale` 欄位將於 `1.8.1` 移除，請勿使用；要判斷資料新舊請參考下方[時間與成交條件](#%E6%99%82%E9%96%93%E8%88%87%E6%88%90%E4%BA%A4%E6%A2%9D%E4%BB%B6)。
+- 美股行情照資料源原樣轉送。
 
 Subscribe
 
