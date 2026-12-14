@@ -1043,7 +1043,7 @@ Query by u.s. stock code, then get the details:
 In
 
 ```
-c = api.contracts.get("AAPL", "US")
+c = api.contracts.get("AAPL", region="US")
 api.contracts.info(c)
 
 ```

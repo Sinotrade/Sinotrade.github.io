@@ -1,4 +1,4 @@
-美國證券即時行情訂閱方式與台股相同，利用訂閱[商品檔](../../../contract/)的方式即可開始接收即時行情。美股即時行情自 `shioaji 1.8.0` 起提供。
+美國證券即時行情訂閱方式與台股相同，利用訂閱[商品檔](../../../contract/)的方式即可開始接收即時行情。美股即時行情自版本 `1.8.0` 起提供。
 
 Subscribe
 
@@ -48,10 +48,6 @@ Quote Parameters:
 
 ```
 
-CLI
-
-`shioaji data stream` 的 `--quote-type` 雖可帶 `tick_full`，但沒有 `--region` 參數可指定美股商品，建議使用 Python 或 HTTP 訂閱美股行情。
-
 Subscribe
 
 ```
@@ -81,6 +77,7 @@ quote_type:    訂閱類型 {Tick, TickFull, BidAsk}
 
 - 時間欄位皆為 **UTC**，如需美東時間請自行轉換為 `America/New_York`。
 - 美股行情照資料源原樣轉送。
+- `shioaji data stream` 的 `--quote-type` 雖可帶 `tick_full`，但沒有 `--region` 參數可指定美股商品，建議使用 Python 或 HTTP 訂閱美股行情。
 
 ## Tick
 
@@ -295,7 +292,13 @@ data:{
 
 ```
 
-### 屬性
+### Tick／TickFull 共用屬性
+
+`Tick` 與 `TickFull` 回傳的都是 `UsTick`，欄位完全相同。
+
+- 開高低收、漲跌（`price_chg`、`pct_chg`）都是正規盤的值，漲跌以前一交易日官方收盤價為基準。
+- 盤前、盤後、夜盤的成交 `updates_last=False`，不會更新 `close`、`high`、`low`；請以 `session` 區分盤別，並使用 `ext_close`、`ext_high`、`ext_low` 取得延長時段的價格。
+- 因此夜盤時段新交易日的正規盤尚未開盤，`open`、`high`、`low` 為 `None`，`price_chg`、`pct_chg` 為 `0`。
 
 UsTick
 
@@ -304,6 +307,8 @@ code (str)                               商品代碼
 exchange (Exchange)                      交易所
 datetime (datetime)                      資料源送出時間（UTC）
 exchange_datetime (datetime)             交易所成交時間（UTC）
+datetime_us (timestamp)                  資料源送出時間
+exchange_datetime_us (timestamp)         交易所成交時間
 price (Decimal)                          本筆成交價
 volume (int)                             本筆成交量（股）
 close (Decimal)                          正規盤最新成交價（僅 updates_last=True 時更新）
@@ -335,11 +340,6 @@ ext_low (Decimal)                        盤前／盤後／夜盤最低價（正
 serial_num (int)                         流水號（與 BidAsk 共用，每日歸零；Tick 會跳號）
 
 ```
-
-- 尚無值的價格為 `None`。
-- 開高低收、漲跌（`price_chg`、`pct_chg`）都是正規盤的值，漲跌以前一交易日官方收盤價為基準。
-- 盤前、盤後、夜盤的成交 `updates_last=False`，不會更新 `close`、`high`、`low`；請以 `session` 區分盤別，並使用 `ext_close`、`ext_high`、`ext_low` 取得延長時段的價格。
-- 夜盤時段為美東 21:00–04:00，美東 20:00 之後的成交歸屬下一交易日。
 
 ## BidAsk
 
@@ -424,6 +424,12 @@ data:{
 
 ### 屬性
 
+```
+- 無掛單時價格以 `0` 表示。
+- `quote_cond` 為交叉或鎖定是市場的真實狀態，並非資料錯誤。尚未收到時為 `0`，之後沿用最近一次的值。
+
+```
+
 UsBidAsk
 
 ```
@@ -431,6 +437,8 @@ code (str)                               商品代碼
 exchange (Exchange)                      交易所
 datetime (datetime)                      資料源送出時間（UTC）
 exchange_datetime (datetime)             交易所報價時間（UTC）
+datetime_us (timestamp)                  資料源送出時間
+exchange_datetime_us (timestamp)         交易所報價時間
 bid_price (list[Decimal])                最佳委買價
 bid_volume (list[int])                   最佳委買量（股）
 ask_price (list[Decimal])                最佳委賣價
@@ -442,9 +450,6 @@ quote_cond (int)                         報價狀態 {0: 正常, 43: 交叉（�
 serial_num (int)                         流水號（與 Tick 共用，每日歸零）
 
 ```
-
-- 無掛單時價格以 `0` 表示。
-- `quote_cond` 為交叉或鎖定是市場的真實狀態，並非資料錯誤。尚未收到時為 `0`，之後沿用最近一次的值。
 
 ## 交易暫停（Halt）
 
@@ -555,10 +560,7 @@ is_halted (bool)                         是否暫停中（tradable_status 為 2
 
 預設狀況下我們將即時行情使用 `print` 的方式呈現，僅顯示部分摘要欄位。可根據個人需求修改 callback 函式以取得完整欄位內容。請避免在函式內進行運算。
 
-- 美股 callback 只有一個參數（行情物件），交易所可由 `tick.exchange` 取得。
 - `Tick` 與 `TickFull` 共用 `on_tick_stk_us_v1`。
-- 美股目前不提供 receiver（`get_*_receiver`），請使用 callback。
-- 使用 `ShioajiAsync` 時名稱相同，callback 改為 `async def`，並以 `await api.subscribe(...)`、`await api.subscribe_halt_stk_us()` 呼叫。
 
 ### Tick
 

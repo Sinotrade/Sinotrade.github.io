@@ -939,9 +939,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#ticktickfull" class="md-nav__link">
     <span class="md-ellipsis">
-      屬性
+      Tick／TickFull 共用屬性
     </span>
   </a>
   
@@ -963,7 +963,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       屬性
     </span>
@@ -987,7 +987,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       屬性
     </span>
@@ -1001,7 +1001,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       時間與成交條件
     </span>
@@ -2167,9 +2167,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#ticktickfull" class="md-nav__link">
     <span class="md-ellipsis">
-      屬性
+      Tick／TickFull 共用屬性
     </span>
   </a>
   
@@ -2191,7 +2191,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       屬性
     </span>
@@ -2215,7 +2215,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       屬性
     </span>
@@ -2229,7 +2229,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       時間與成交條件
     </span>
@@ -2297,7 +2297,7 @@
 
   <h1>海外證券</h1>
 
-<p>美國證券即時行情訂閱方式與台股相同，利用訂閱<a href="../../../contract/">商品檔</a>的方式即可開始接收即時行情。美股即時行情自 <code>shioaji 1.8.0</code> 起提供。</p>
+<p>美國證券即時行情訂閱方式與台股相同，利用訂閱<a href="../../../contract/">商品檔</a>的方式即可開始接收即時行情。美股即時行情自版本 <code>1.8.0</code> 起提供。</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">CLI</label><label for="__tabbed_1_3">HTTP</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2343,10 +2343,6 @@ Options:
 --intraday-odd:  盤中零股（flag，加上即啟用）
 </code></pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">CLI</p>
-</div>
-<p><code>shioaji data stream</code> 的 <code>--quote-type</code> 雖可帶 <code>tick_full</code>，但沒有 <code>--region</code> 參數可指定美股商品，建議使用 Python 或 HTTP 訂閱美股行情。</p>
 </div>
 <div class="tabbed-block">
 <div class="admonition example">
@@ -2378,6 +2374,7 @@ quote_type:    訂閱類型 {Tick, TickFull, BidAsk}
 <ul>
 <li>時間欄位皆為 <strong>UTC</strong>，如需美東時間請自行轉換為 <code>America/New_York</code>。</li>
 <li>美股行情照資料源原樣轉送。</li>
+<li><code>shioaji data stream</code> 的 <code>--quote-type</code> 雖可帶 <code>tick_full</code>，但沒有 <code>--region</code> 參數可指定美股商品，建議使用 Python 或 HTTP 訂閱美股行情。</li>
 </ul>
 </div>
 <h2 id="tick">Tick<a class="headerlink" href="#tick" title="Permanent link">&para;</a></h2>
@@ -2606,13 +2603,19 @@ data:{
 </div>
 </div>
 </div>
-<h3 id="_1">屬性<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h3 id="ticktickfull">Tick／TickFull 共用屬性<a class="headerlink" href="#ticktickfull" title="Permanent link">&para;</a></h3>
+<p><code>Tick</code> 與 <code>TickFull</code> 回傳的都是 <code>UsTick</code>，欄位完全相同。
+    - 開高低收、漲跌（<code>price_chg</code>、<code>pct_chg</code>）都是正規盤的值，漲跌以前一交易日官方收盤價為基準。
+    - 盤前、盤後、夜盤的成交 <code>updates_last=False</code>，不會更新 <code>close</code>、<code>high</code>、<code>low</code>；請以 <code>session</code> 區分盤別，並使用 <code>ext_close</code>、<code>ext_high</code>、<code>ext_low</code> 取得延長時段的價格。
+    - 因此夜盤時段新交易日的正規盤尚未開盤，<code>open</code>、<code>high</code>、<code>low</code> 為 <code>None</code>，<code>price_chg</code>、<code>pct_chg</code> 為 <code>0</code>。</p>
 <div class="admonition example">
 <p class="admonition-title">UsTick</p>
 <div class="highlight"><pre><span></span><code><span class="n">code</span> <span class="p">(</span><span class="nb">str</span><span class="p">)</span>                               <span class="n">商品代碼</span>
 <span class="n">exchange</span> <span class="p">(</span><span class="n">Exchange</span><span class="p">)</span>                      <span class="n">交易所</span>
 <span class="n">datetime</span> <span class="p">(</span><span class="n">datetime</span><span class="p">)</span>                      <span class="n">資料源送出時間</span><span class="err">（</span><span class="n">UTC</span><span class="err">）</span>
 <span class="n">exchange_datetime</span> <span class="p">(</span><span class="n">datetime</span><span class="p">)</span>             <span class="n">交易所成交時間</span><span class="err">（</span><span class="n">UTC</span><span class="err">）</span>
+<span class="n">datetime_us</span> <span class="p">(</span><span class="n">timestamp</span><span class="p">)</span>                  <span class="n">資料源送出時間</span>
+<span class="n">exchange_datetime_us</span> <span class="p">(</span><span class="n">timestamp</span><span class="p">)</span>         <span class="n">交易所成交時間</span>
 <span class="n">price</span> <span class="p">(</span><span class="n">Decimal</span><span class="p">)</span>                          <span class="n">本筆成交價</span>
 <span class="n">volume</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span>                             <span class="n">本筆成交量</span><span class="err">（</span><span class="n">股</span><span class="err">）</span>
 <span class="n">close</span> <span class="p">(</span><span class="n">Decimal</span><span class="p">)</span>                          <span class="n">正規盤最新成交價</span><span class="err">（</span><span class="n">僅</span> <span class="n">updates_last</span><span class="o">=</span><span class="kc">True</span> <span class="n">時更新</span><span class="err">）</span>
@@ -2643,12 +2646,6 @@ data:{
 <span class="n">ext_low</span> <span class="p">(</span><span class="n">Decimal</span><span class="p">)</span>                        <span class="n">盤前</span><span class="err">／</span><span class="n">盤後</span><span class="err">／</span><span class="n">夜盤最低價</span><span class="err">（</span><span class="n">正規盤為</span> <span class="kc">None</span><span class="err">）</span>
 <span class="n">serial_num</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span>                         <span class="n">流水號</span><span class="err">（</span><span class="n">與</span> <span class="n">BidAsk</span> <span class="n">共用</span><span class="err">，</span><span class="n">每日歸零</span><span class="err">；</span><span class="n">Tick</span> <span class="n">會跳號</span><span class="err">）</span>
 </code></pre></div>
-<ul>
-<li>尚無值的價格為 <code>None</code>。</li>
-<li>開高低收、漲跌（<code>price_chg</code>、<code>pct_chg</code>）都是正規盤的值，漲跌以前一交易日官方收盤價為基準。</li>
-<li>盤前、盤後、夜盤的成交 <code>updates_last=False</code>，不會更新 <code>close</code>、<code>high</code>、<code>low</code>；請以 <code>session</code> 區分盤別，並使用 <code>ext_close</code>、<code>ext_high</code>、<code>ext_low</code> 取得延長時段的價格。</li>
-<li>夜盤時段為美東 21:00–04:00，美東 20:00 之後的成交歸屬下一交易日。</li>
-</ul>
 </div>
 <h2 id="bidask">BidAsk<a class="headerlink" href="#bidask" title="Permanent link">&para;</a></h2>
 <p>美股 BidAsk 僅提供<strong>最佳一檔</strong>買賣價量（以長度為 1 的 list 呈現）。</p>
@@ -2729,13 +2726,19 @@ data:{
 </div>
 </div>
 </div>
-<h3 id="_2">屬性<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<h3 id="_1">屬性<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="o">-</span><span class="w"> </span><span class="n">無掛單時價格以</span><span class="w"> </span><span class="n n-Quoted">`0`</span><span class="w"> </span><span class="n">表示。</span>
+<span class="o">-</span><span class="w"> </span><span class="n n-Quoted">`quote_cond`</span><span class="w"> </span><span class="n">為交叉或鎖定是市場的真實狀態，並非資料錯誤。尚未收到時為</span><span class="w"> </span><span class="n n-Quoted">`0`</span><span class="n">，之後沿用最近一次的值。</span>
+</code></pre></div>
+
 <div class="admonition example">
 <p class="admonition-title">UsBidAsk</p>
 <div class="highlight"><pre><span></span><code><span class="n">code</span> <span class="p">(</span><span class="nb">str</span><span class="p">)</span>                               <span class="n">商品代碼</span>
 <span class="n">exchange</span> <span class="p">(</span><span class="n">Exchange</span><span class="p">)</span>                      <span class="n">交易所</span>
 <span class="n">datetime</span> <span class="p">(</span><span class="n">datetime</span><span class="p">)</span>                      <span class="n">資料源送出時間</span><span class="err">（</span><span class="n">UTC</span><span class="err">）</span>
 <span class="n">exchange_datetime</span> <span class="p">(</span><span class="n">datetime</span><span class="p">)</span>             <span class="n">交易所報價時間</span><span class="err">（</span><span class="n">UTC</span><span class="err">）</span>
+<span class="n">datetime_us</span> <span class="p">(</span><span class="n">timestamp</span><span class="p">)</span>                  <span class="n">資料源送出時間</span>
+<span class="n">exchange_datetime_us</span> <span class="p">(</span><span class="n">timestamp</span><span class="p">)</span>         <span class="n">交易所報價時間</span>
 <span class="n">bid_price</span> <span class="p">(</span><span class="nb">list</span><span class="p">[</span><span class="n">Decimal</span><span class="p">])</span>                <span class="n">最佳委買價</span>
 <span class="n">bid_volume</span> <span class="p">(</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span>                   <span class="n">最佳委買量</span><span class="err">（</span><span class="n">股</span><span class="err">）</span>
 <span class="n">ask_price</span> <span class="p">(</span><span class="nb">list</span><span class="p">[</span><span class="n">Decimal</span><span class="p">])</span>                <span class="n">最佳委賣價</span>
@@ -2746,10 +2749,6 @@ data:{
 <span class="n">quote_cond</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span>                         <span class="n">報價狀態</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="n">正常</span><span class="p">,</span> <span class="mi">43</span><span class="p">:</span> <span class="n">交叉</span><span class="err">（</span><span class="n">買價高於賣價</span><span class="err">）</span><span class="p">,</span> <span class="mi">54</span><span class="p">:</span> <span class="n">鎖定</span><span class="err">（</span><span class="n">買價等於賣價</span><span class="err">）</span><span class="p">}</span>
 <span class="n">serial_num</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span>                         <span class="n">流水號</span><span class="err">（</span><span class="n">與</span> <span class="n">Tick</span> <span class="n">共用</span><span class="err">，</span><span class="n">每日歸零</span><span class="err">）</span>
 </code></pre></div>
-<ul>
-<li>無掛單時價格以 <code>0</code> 表示。</li>
-<li><code>quote_cond</code> 為交叉或鎖定是市場的真實狀態，並非資料錯誤。尚未收到時為 <code>0</code>，之後沿用最近一次的值。</li>
-</ul>
 </div>
 <h2 id="halt">交易暫停（Halt）<a class="headerlink" href="#halt" title="Permanent link">&para;</a></h2>
 <p>美股盤中可能因 LULD 波動暫停、新聞、監管或全市場熔斷而暫停交易。暫停事件<strong>不在</strong> Tick／BidAsk 內，需另外訂閱美股暫停事件（單一訂閱即涵蓋所有美股的個股與全市場事件）。</p>
@@ -2816,7 +2815,7 @@ curl<span class="w"> </span>http://localhost:8080/api/v1/stream/us_halts
 <li>尚未收到任何事件前，<code>us_tradable</code> 一律回傳 <code>True</code>；HTTP 回傳 <code>subscribed: false</code> 時，<code>tradable</code> 沒有參考意義，請先訂閱。</li>
 </ul>
 </div>
-<h3 id="_3">屬性<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="_2">屬性<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <div class="admonition example">
 <p class="admonition-title">UsHalt</p>
 <div class="highlight"><pre><span></span><code><span class="n">scope</span> <span class="p">(</span><span class="n">UsHaltScope</span><span class="p">)</span>                      <span class="n">範圍</span> <span class="p">{</span><span class="n">Symbol</span><span class="p">:</span> <span class="n">個股</span><span class="p">,</span> <span class="n">Market</span><span class="p">:</span> <span class="n">全市場</span><span class="p">,</span> <span class="n">Exchange</span><span class="p">:</span> <span class="n">交易所</span><span class="err">（</span><span class="n">保留</span><span class="err">，</span><span class="n">目前以逐檔送出</span><span class="err">）</span><span class="p">}</span>
@@ -2833,7 +2832,7 @@ curl<span class="w"> </span>http://localhost:8080/api/v1/stream/us_halts
 <span class="n">is_halted</span> <span class="p">(</span><span class="nb">bool</span><span class="p">)</span>                         <span class="n">是否暫停中</span><span class="err">（</span><span class="n">tradable_status</span> <span class="n">為</span> <span class="mi">2</span><span class="o">/</span><span class="mi">3</span> <span class="n">或</span> <span class="n">instr_status</span> <span class="n">為</span> <span class="mi">20</span><span class="o">/</span><span class="mi">27</span><span class="err">）</span>
 </code></pre></div>
 </div>
-<h2 id="_4">時間與成交條件<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_3">時間與成交條件<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>美股行情照資料源原樣轉送，SDK 只做欄位改名與型別轉換（<code>Decimal</code>、<code>datetime</code>、<code>session</code>），不另外計算延遲或判斷是否過時。<code>odd_lot</code>、<code>updates_last</code>、<code>session</code> 也是資料源依成交條件判斷後送出的。</p>
 <p><strong>時間欄位</strong></p>
 <ul>
@@ -2892,10 +2891,7 @@ curl<span class="w"> </span>http://localhost:8080/api/v1/stream/us_halts
 <h2 id="callback-僅-python">Callback（僅 Python）<a class="headerlink" href="#callback-僅-python" title="Permanent link">&para;</a></h2>
 <p>預設狀況下我們將即時行情使用 <code>print</code> 的方式呈現，僅顯示部分摘要欄位。可根據個人需求修改 callback 函式以取得完整欄位內容。請避免在函式內進行運算。</p>
 <ul>
-<li>美股 callback 只有一個參數（行情物件），交易所可由 <code>tick.exchange</code> 取得。</li>
 <li><code>Tick</code> 與 <code>TickFull</code> 共用 <code>on_tick_stk_us_v1</code>。</li>
-<li>美股目前不提供 receiver（<code>get_*_receiver</code>），請使用 callback。</li>
-<li>使用 <code>ShioajiAsync</code> 時名稱相同，callback 改為 <code>async def</code>，並以 <code>await api.subscribe(...)</code>、<code>await api.subscribe_halt_stk_us()</code> 呼叫。</li>
 </ul>
 <h3 id="tick_2">Tick<a class="headerlink" href="#tick_2" title="Permanent link">&para;</a></h3>
 <div class="admonition info">

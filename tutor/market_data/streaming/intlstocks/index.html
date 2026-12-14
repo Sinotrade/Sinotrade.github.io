@@ -939,9 +939,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#attributes" class="md-nav__link">
+  <a href="#attributes-shared-by-tick-and-tickfull" class="md-nav__link">
     <span class="md-ellipsis">
-      Attributes
+      Attributes (shared by Tick and TickFull)
     </span>
   </a>
   
@@ -963,7 +963,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#attributes_1" class="md-nav__link">
+  <a href="#attributes" class="md-nav__link">
     <span class="md-ellipsis">
       Attributes
     </span>
@@ -987,7 +987,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#attributes_2" class="md-nav__link">
+  <a href="#attributes_1" class="md-nav__link">
     <span class="md-ellipsis">
       Attributes
     </span>
@@ -2167,9 +2167,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#attributes" class="md-nav__link">
+  <a href="#attributes-shared-by-tick-and-tickfull" class="md-nav__link">
     <span class="md-ellipsis">
-      Attributes
+      Attributes (shared by Tick and TickFull)
     </span>
   </a>
   
@@ -2191,7 +2191,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#attributes_1" class="md-nav__link">
+  <a href="#attributes" class="md-nav__link">
     <span class="md-ellipsis">
       Attributes
     </span>
@@ -2215,7 +2215,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#attributes_2" class="md-nav__link">
+  <a href="#attributes_1" class="md-nav__link">
     <span class="md-ellipsis">
       Attributes
     </span>
@@ -2297,7 +2297,7 @@
 
   <h1>Foreign Securities</h1>
 
-<p>US Securities works the same way as for Taiwan stocks. It is only delivered during trading hours. Subscribe a <a href="../../../contract/">contract</a> to start receiving real-time market data. Market data is available from <code>shioaji 1.8.0</code>.</p>
+<p>US Securities works the same way as for Taiwan stocks. It is only delivered during trading hours. Subscribe a <a href="../../../contract/">contract</a> to start receiving real-time market data. Market data is available from verson <code>1.8.0</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">CLI</label><label for="__tabbed_1_3">HTTP</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2343,10 +2343,6 @@ Options:
 --intraday-odd:  Intraday odd lot (flag, enable when present)
 </code></pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">CLI</p>
-</div>
-<p><code>shioaji data stream</code> accepts <code>--quote-type tick_full</code>, but it has no <code>--region</code> option to select a US contract. Use Python or HTTP to subscribe to US quotes.</p>
 </div>
 <div class="tabbed-block">
 <div class="admonition example">
@@ -2378,6 +2374,7 @@ quote_type:    quote type {Tick, TickFull, BidAsk}
 <ul>
 <li>All time fields are <strong>UTC</strong>. Convert to <code>America/New_York</code> yourself if you need US Eastern time.</li>
 <li>US quotes are forwarded exactly as the data source sends them.</li>
+<li><code>shioaji data stream</code> accepts <code>--quote-type tick_full</code>, but it has no <code>--region</code> option to select a US contract. Use Python or HTTP to subscribe to US quotes.</li>
 </ul>
 </div>
 <h2 id="tick">Tick<a class="headerlink" href="#tick" title="Permanent link">&para;</a></h2>
@@ -2606,13 +2603,19 @@ data:{
 </div>
 </div>
 </div>
-<h3 id="attributes">Attributes<a class="headerlink" href="#attributes" title="Permanent link">&para;</a></h3>
+<h3 id="attributes-shared-by-tick-and-tickfull">Attributes (shared by Tick and TickFull)<a class="headerlink" href="#attributes-shared-by-tick-and-tickfull" title="Permanent link">&para;</a></h3>
+<p><code>Tick</code> and <code>TickFull</code> both return <code>UsTick</code> with exactly the same fields.
+    - Open/high/low/close and the change fields (<code>price_chg</code>, <code>pct_chg</code>) are regular-session values; the change is measured against the previous trading day's official close.
+    - Pre-market, after-hours and overnight trades have <code>updates_last=False</code> and do not update <code>close</code>, <code>high</code> or <code>low</code>. Use <code>session</code> to tell sessions apart, and <code>ext_close</code>, <code>ext_high</code>, <code>ext_low</code> for extended-hours prices.
+    - So during the overnight session the new trade date's regular session has not opened yet: <code>open</code>, <code>high</code> and <code>low</code> are <code>None</code>, and <code>price_chg</code> / <code>pct_chg</code> are <code>0</code>.</p>
 <div class="admonition example">
 <p class="admonition-title">UsTick</p>
 <div class="highlight"><pre><span></span><code><span class="n">code</span> <span class="p">(</span><span class="nb">str</span><span class="p">)</span>                               <span class="n">Security</span> <span class="n">code</span>
 <span class="n">exchange</span> <span class="p">(</span><span class="n">Exchange</span><span class="p">)</span>                      <span class="n">Exchange</span>
 <span class="n">datetime</span> <span class="p">(</span><span class="n">datetime</span><span class="p">)</span>                      <span class="n">Time</span> <span class="n">the</span> <span class="n">data</span> <span class="n">source</span> <span class="n">sent</span> <span class="n">the</span> <span class="n">message</span> <span class="p">(</span><span class="n">UTC</span><span class="p">)</span>
 <span class="n">exchange_datetime</span> <span class="p">(</span><span class="n">datetime</span><span class="p">)</span>             <span class="n">Exchange</span> <span class="n">trade</span> <span class="n">time</span> <span class="p">(</span><span class="n">UTC</span><span class="p">)</span>
+<span class="n">datetime_us</span> <span class="p">(</span><span class="n">timestamp</span><span class="p">)</span>                  <span class="n">Time</span> <span class="n">the</span> <span class="n">data</span> <span class="n">source</span> <span class="n">sent</span> <span class="n">the</span> <span class="n">message</span>
+<span class="n">exchange_datetime_us</span> <span class="p">(</span><span class="n">timestamp</span><span class="p">)</span>         <span class="n">Exchange</span> <span class="n">trade</span> <span class="n">time</span>
 <span class="n">price</span> <span class="p">(</span><span class="n">Decimal</span><span class="p">)</span>                          <span class="n">Price</span> <span class="n">of</span> <span class="n">this</span> <span class="n">trade</span>
 <span class="n">volume</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span>                             <span class="n">Volume</span> <span class="n">of</span> <span class="n">this</span> <span class="n">trade</span> <span class="p">(</span><span class="n">shares</span><span class="p">)</span>
 <span class="n">close</span> <span class="p">(</span><span class="n">Decimal</span><span class="p">)</span>                          <span class="n">Latest</span> <span class="n">regular</span><span class="o">-</span><span class="n">session</span> <span class="n">trade</span> <span class="n">price</span> <span class="p">(</span><span class="n">updated</span> <span class="n">only</span> <span class="n">when</span> <span class="n">updates_last</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -2643,12 +2646,6 @@ data:{
 <span class="n">ext_low</span> <span class="p">(</span><span class="n">Decimal</span><span class="p">)</span>                        <span class="n">Pre</span><span class="o">-</span><span class="n">market</span> <span class="o">/</span> <span class="n">after</span><span class="o">-</span><span class="n">hours</span> <span class="o">/</span> <span class="n">overnight</span> <span class="n">low</span> <span class="p">(</span><span class="kc">None</span> <span class="n">during</span> <span class="n">regular</span> <span class="n">session</span><span class="p">)</span>
 <span class="n">serial_num</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span>                         <span class="n">Sequence</span> <span class="n">number</span> <span class="p">(</span><span class="n">shared</span> <span class="k">with</span> <span class="n">BidAsk</span><span class="p">,</span> <span class="n">resets</span> <span class="n">daily</span><span class="p">;</span> <span class="n">has</span> <span class="n">gaps</span> <span class="n">on</span> <span class="n">Tick</span><span class="p">)</span>
 </code></pre></div>
-<ul>
-<li>Prices with no value yet are <code>None</code>.</li>
-<li>Open/high/low/close and the change fields (<code>price_chg</code>, <code>pct_chg</code>) are regular-session values; the change is measured against the previous trading day's official close.</li>
-<li>Pre-market, after-hours and overnight trades have <code>updates_last=False</code> and do not update <code>close</code>, <code>high</code> or <code>low</code>. Use <code>session</code> to tell sessions apart, and <code>ext_close</code>, <code>ext_high</code>, <code>ext_low</code> for extended-hours prices.</li>
-<li>The overnight session runs 21:00–04:00 US Eastern; trades after 20:00 US Eastern belong to the next trade date.</li>
-</ul>
 </div>
 <h2 id="bidask">BidAsk<a class="headerlink" href="#bidask" title="Permanent link">&para;</a></h2>
 <p>US BidAsk provides only the <strong>best bid and ask</strong> (one level, as lists of length 1).</p>
@@ -2729,13 +2726,19 @@ data:{
 </div>
 </div>
 </div>
-<h3 id="attributes_1">Attributes<a class="headerlink" href="#attributes_1" title="Permanent link">&para;</a></h3>
+<h3 id="attributes">Attributes<a class="headerlink" href="#attributes" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="o">-</span><span class="w"> </span><span class="n">An</span><span class="w"> </span><span class="k">empty</span><span class="w"> </span><span class="n">side</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">shown</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="n n-Quoted">`0`</span><span class="p">.</span>
+<span class="o">-</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">crossed</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="k">locked</span><span class="w"> </span><span class="n n-Quoted">`quote_cond`</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="kt">real</span><span class="w"> </span><span class="n">market</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">data</span><span class="w"> </span><span class="k">error</span><span class="p">.</span><span class="w"> </span><span class="n">It</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n n-Quoted">`0`</span><span class="w"> </span><span class="k">before</span><span class="w"> </span><span class="k">any</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">received</span><span class="p">,</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">keeps</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">most</span><span class="w"> </span><span class="n">recent</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="n">afterwards</span><span class="p">.</span>
+</code></pre></div>
+
 <div class="admonition example">
 <p class="admonition-title">UsBidAsk</p>
 <div class="highlight"><pre><span></span><code><span class="n">code</span> <span class="p">(</span><span class="nb">str</span><span class="p">)</span>                               <span class="n">Security</span> <span class="n">code</span>
 <span class="n">exchange</span> <span class="p">(</span><span class="n">Exchange</span><span class="p">)</span>                      <span class="n">Exchange</span>
 <span class="n">datetime</span> <span class="p">(</span><span class="n">datetime</span><span class="p">)</span>                      <span class="n">Time</span> <span class="n">the</span> <span class="n">data</span> <span class="n">source</span> <span class="n">sent</span> <span class="n">the</span> <span class="n">message</span> <span class="p">(</span><span class="n">UTC</span><span class="p">)</span>
 <span class="n">exchange_datetime</span> <span class="p">(</span><span class="n">datetime</span><span class="p">)</span>             <span class="n">Exchange</span> <span class="n">quote</span> <span class="n">time</span> <span class="p">(</span><span class="n">UTC</span><span class="p">)</span>
+<span class="n">datetime_us</span> <span class="p">(</span><span class="n">timestamp</span><span class="p">)</span>                  <span class="n">Time</span> <span class="n">the</span> <span class="n">data</span> <span class="n">source</span> <span class="n">sent</span> <span class="n">the</span> <span class="n">message</span>
+<span class="n">exchange_datetime_us</span> <span class="p">(</span><span class="n">timestamp</span><span class="p">)</span>         <span class="n">Exchange</span> <span class="n">quote</span> <span class="n">time</span>
 <span class="n">bid_price</span> <span class="p">(</span><span class="nb">list</span><span class="p">[</span><span class="n">Decimal</span><span class="p">])</span>                <span class="n">Best</span> <span class="n">bid</span> <span class="n">price</span>
 <span class="n">bid_volume</span> <span class="p">(</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span>                   <span class="n">Best</span> <span class="n">bid</span> <span class="n">size</span> <span class="p">(</span><span class="n">shares</span><span class="p">)</span>
 <span class="n">ask_price</span> <span class="p">(</span><span class="nb">list</span><span class="p">[</span><span class="n">Decimal</span><span class="p">])</span>                <span class="n">Best</span> <span class="n">ask</span> <span class="n">price</span>
@@ -2746,10 +2749,6 @@ data:{
 <span class="n">quote_cond</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span>                         <span class="n">Quote</span> <span class="n">condition</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="n">normal</span><span class="p">,</span> <span class="mi">43</span><span class="p">:</span> <span class="n">crossed</span> <span class="p">(</span><span class="n">bid</span> <span class="n">above</span> <span class="n">ask</span><span class="p">),</span> <span class="mi">54</span><span class="p">:</span> <span class="n">locked</span> <span class="p">(</span><span class="n">bid</span> <span class="n">equals</span> <span class="n">ask</span><span class="p">)}</span>
 <span class="n">serial_num</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span>                         <span class="n">Sequence</span> <span class="n">number</span> <span class="p">(</span><span class="n">shared</span> <span class="k">with</span> <span class="n">Tick</span><span class="p">,</span> <span class="n">resets</span> <span class="n">daily</span><span class="p">)</span>
 </code></pre></div>
-<ul>
-<li>An empty side is shown with price <code>0</code>.</li>
-<li>A crossed or locked <code>quote_cond</code> is a real market state, not a data error. It is <code>0</code> before any value is received, and keeps the most recent value afterwards.</li>
-</ul>
 </div>
 <h2 id="trading-halts">Trading Halts<a class="headerlink" href="#trading-halts" title="Permanent link">&para;</a></h2>
 <p>US stocks can be halted intraday because of LULD volatility pauses, news, regulatory action or market-wide circuit breakers. Halt events are <strong>not</strong> included in Tick / BidAsk; subscribe to the US halt feed separately (a single subscription covers symbol-level and market-wide events for all US stocks).</p>
@@ -2816,7 +2815,7 @@ curl<span class="w"> </span>http://localhost:8080/api/v1/stream/us_halts
 <li>Before any event arrives, <code>us_tradable</code> always returns <code>True</code>. When HTTP returns <code>subscribed: false</code>, <code>tradable</code> is meaningless; subscribe first.</li>
 </ul>
 </div>
-<h3 id="attributes_2">Attributes<a class="headerlink" href="#attributes_2" title="Permanent link">&para;</a></h3>
+<h3 id="attributes_1">Attributes<a class="headerlink" href="#attributes_1" title="Permanent link">&para;</a></h3>
 <div class="admonition example">
 <p class="admonition-title">UsHalt</p>
 <div class="highlight"><pre><span></span><code><span class="n">scope</span> <span class="p">(</span><span class="n">UsHaltScope</span><span class="p">)</span>                      <span class="n">Scope</span> <span class="p">{</span><span class="n">Symbol</span><span class="p">:</span> <span class="n">single</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">Market</span><span class="p">:</span> <span class="n">market</span><span class="o">-</span><span class="n">wide</span><span class="p">,</span> <span class="n">Exchange</span><span class="p">:</span> <span class="n">exchange</span> <span class="p">(</span><span class="n">reserved</span><span class="p">;</span> <span class="n">currently</span> <span class="n">sent</span> <span class="n">per</span> <span class="n">symbol</span><span class="p">)}</span>
@@ -2892,10 +2891,7 @@ curl<span class="w"> </span>http://localhost:8080/api/v1/stream/us_halts
 <h2 id="callback-python-only">Callback (Python only)<a class="headerlink" href="#callback-python-only" title="Permanent link">&para;</a></h2>
 <p>By default, real-time market data is shown with <code>print</code>, displaying only a summary. You can define your own callback to get the full payload. Avoid doing heavy computation inside the callback.</p>
 <ul>
-<li>US callbacks take a single argument (the quote object); get the exchange from <code>tick.exchange</code>.</li>
 <li><code>Tick</code> and <code>TickFull</code> share <code>on_tick_stk_us_v1</code>.</li>
-<li>There is no receiver (<code>get_*_receiver</code>) for US quotes yet; use callbacks.</li>
-<li>With <code>ShioajiAsync</code>, the names are the same; callbacks become <code>async def</code>, and you call <code>await api.subscribe(...)</code> and <code>await api.subscribe_halt_stk_us()</code>.</li>
 </ul>
 <h3 id="tick_2">Tick<a class="headerlink" href="#tick_2" title="Permanent link">&para;</a></h3>
 <div class="admonition info">

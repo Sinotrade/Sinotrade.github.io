@@ -1,4 +1,4 @@
-US Securities works the same way as for Taiwan stocks. It is only delivered during trading hours. Subscribe a [contract](../../../contract/) to start receiving real-time market data. Market data is available from `shioaji 1.8.0`.
+US Securities works the same way as for Taiwan stocks. It is only delivered during trading hours. Subscribe a [contract](../../../contract/) to start receiving real-time market data. Market data is available from verson `1.8.0`.
 
 Subscribe
 
@@ -48,10 +48,6 @@ Quote Parameters:
 
 ```
 
-CLI
-
-`shioaji data stream` accepts `--quote-type tick_full`, but it has no `--region` option to select a US contract. Use Python or HTTP to subscribe to US quotes.
-
 Subscribe
 
 ```
@@ -81,6 +77,7 @@ Notes
 
 - All time fields are **UTC**. Convert to `America/New_York` yourself if you need US Eastern time.
 - US quotes are forwarded exactly as the data source sends them.
+- `shioaji data stream` accepts `--quote-type tick_full`, but it has no `--region` option to select a US contract. Use Python or HTTP to subscribe to US quotes.
 
 ## Tick
 
@@ -295,7 +292,13 @@ data:{
 
 ```
 
-### Attributes
+### Attributes (shared by Tick and TickFull)
+
+`Tick` and `TickFull` both return `UsTick` with exactly the same fields.
+
+- Open/high/low/close and the change fields (`price_chg`, `pct_chg`) are regular-session values; the change is measured against the previous trading day's official close.
+- Pre-market, after-hours and overnight trades have `updates_last=False` and do not update `close`, `high` or `low`. Use `session` to tell sessions apart, and `ext_close`, `ext_high`, `ext_low` for extended-hours prices.
+- So during the overnight session the new trade date's regular session has not opened yet: `open`, `high` and `low` are `None`, and `price_chg` / `pct_chg` are `0`.
 
 UsTick
 
@@ -304,6 +307,8 @@ code (str)                               Security code
 exchange (Exchange)                      Exchange
 datetime (datetime)                      Time the data source sent the message (UTC)
 exchange_datetime (datetime)             Exchange trade time (UTC)
+datetime_us (timestamp)                  Time the data source sent the message
+exchange_datetime_us (timestamp)         Exchange trade time
 price (Decimal)                          Price of this trade
 volume (int)                             Volume of this trade (shares)
 close (Decimal)                          Latest regular-session trade price (updated only when updates_last=True)
@@ -335,11 +340,6 @@ ext_low (Decimal)                        Pre-market / after-hours / overnight lo
 serial_num (int)                         Sequence number (shared with BidAsk, resets daily; has gaps on Tick)
 
 ```
-
-- Prices with no value yet are `None`.
-- Open/high/low/close and the change fields (`price_chg`, `pct_chg`) are regular-session values; the change is measured against the previous trading day's official close.
-- Pre-market, after-hours and overnight trades have `updates_last=False` and do not update `close`, `high` or `low`. Use `session` to tell sessions apart, and `ext_close`, `ext_high`, `ext_low` for extended-hours prices.
-- The overnight session runs 21:00–04:00 US Eastern; trades after 20:00 US Eastern belong to the next trade date.
 
 ## BidAsk
 
@@ -424,6 +424,12 @@ data:{
 
 ### Attributes
 
+```
+- An empty side is shown with price `0`.
+- A crossed or locked `quote_cond` is a real market state, not a data error. It is `0` before any value is received, and keeps the most recent value afterwards.
+
+```
+
 UsBidAsk
 
 ```
@@ -431,6 +437,8 @@ code (str)                               Security code
 exchange (Exchange)                      Exchange
 datetime (datetime)                      Time the data source sent the message (UTC)
 exchange_datetime (datetime)             Exchange quote time (UTC)
+datetime_us (timestamp)                  Time the data source sent the message
+exchange_datetime_us (timestamp)         Exchange quote time
 bid_price (list[Decimal])                Best bid price
 bid_volume (list[int])                   Best bid size (shares)
 ask_price (list[Decimal])                Best ask price
@@ -442,9 +450,6 @@ quote_cond (int)                         Quote condition {0: normal, 43: crossed
 serial_num (int)                         Sequence number (shared with Tick, resets daily)
 
 ```
-
-- An empty side is shown with price `0`.
-- A crossed or locked `quote_cond` is a real market state, not a data error. It is `0` before any value is received, and keeps the most recent value afterwards.
 
 ## Trading Halts
 
@@ -555,10 +560,7 @@ To tell whether a trade updates the last price, check `updates_last`; look at `t
 
 By default, real-time market data is shown with `print`, displaying only a summary. You can define your own callback to get the full payload. Avoid doing heavy computation inside the callback.
 
-- US callbacks take a single argument (the quote object); get the exchange from `tick.exchange`.
 - `Tick` and `TickFull` share `on_tick_stk_us_v1`.
-- There is no receiver (`get_*_receiver`) for US quotes yet; use callbacks.
-- With `ShioajiAsync`, the names are the same; callbacks become `async def`, and you call `await api.subscribe(...)` and `await api.subscribe_halt_stk_us()`.
 
 ### Tick
 

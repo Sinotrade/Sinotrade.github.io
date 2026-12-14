@@ -1045,7 +1045,7 @@ region:       市場別，預設 TW
 In
 
 ```
-c = api.contracts.get("AAPL", "US")
+c = api.contracts.get("AAPL", region="US")
 api.contracts.info(c)
 
 ```
