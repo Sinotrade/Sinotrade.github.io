@@ -39,6 +39,7 @@
 - [證券](https://sinotrade.github.io/zh/tutor/market_data/streaming/stocks/index.md)
 - [組合單](https://sinotrade.github.io/zh/tutor/order/Combo/index.md)
 - [期貨選擇權](https://sinotrade.github.io/zh/tutor/order/FutureOption/index.md)
+- [美股](https://sinotrade.github.io/zh/tutor/order/IntlStock/index.md)
 - [零股](https://sinotrade.github.io/zh/tutor/order/IntradayOdd/index.md)
 - [主動回報](https://sinotrade.github.io/zh/tutor/order/OrderEvent/index.md)
 - [預收券款](https://sinotrade.github.io/zh/tutor/order/Reserve/index.md)
