@@ -124,6 +124,7 @@ Request rate
   `list_profit_loss_detail`, `account_balance`, `list_settlements`, `list_profit_loss`, `list_positions`, `margin`
 
   - Total request rate: up to 25 calls per 5 seconds
+  - Futures accounting queries: up to 3,000 calls per day (all futures accounting queries combined)
 
 - Orders:
 

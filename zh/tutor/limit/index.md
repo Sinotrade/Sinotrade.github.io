@@ -124,6 +124,7 @@ Out
   `list_profit_loss_detail`、`account_balance`、`list_settlements`、`list_profit_loss`、`list_positions`、`margin`
 
   - 以上查詢總次數 5 秒上限 25 次
+  - 期貨帳務查詢每日上限 3,000 次（所有期貨帳務相關查詢合計計算）
 
 - 委託：
 

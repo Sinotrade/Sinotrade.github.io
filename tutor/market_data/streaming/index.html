@@ -906,6 +906,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#index-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cumulative market orders (IX0001)
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2064,6 +2073,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#index-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cumulative market orders (IX0001)
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2412,6 +2430,81 @@ data:{
 <li>Fields marked "broad-market only" are present only for broad-market indices such as the TAIEX; a regular index (e.g. <code>EMP88</code>) carries only the standard fields above, with the rest as <code>None</code>.</li>
 </ul>
 </div>
+<h3 id="index-orders">Cumulative market orders (IX0001)<a class="headerlink" href="#index-orders" title="Permanent link">&para;</a></h3>
+<p>Subscribe to the TAIEX (<code>IX0001</code>) and call <code>quote.to_dict()</code> in the callback. The 24 keys below give cumulative order counts and volumes for the trading day up to the quote time. Volumes use trading units (usually lots). For executed trades, use <code>count_sum</code> and <code>vol_sum</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Buy orders</th>
+<th>Sell orders</th>
+<th>Buy volume</th>
+<th>Sell volume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entire market</td>
+<td><code>buy_count</code></td>
+<td><code>sell_count</code></td>
+<td><code>buy_volume</code></td>
+<td><code>sell_volume</code></td>
+</tr>
+<tr>
+<td>Funds (including ETFs)</td>
+<td><code>fund_buy_count</code></td>
+<td><code>fund_sell_count</code></td>
+<td><code>fund_buy_volume</code></td>
+<td><code>fund_sell_volume</code></td>
+</tr>
+<tr>
+<td>Stocks (excluding TIB)</td>
+<td><code>stock_buy_count</code></td>
+<td><code>stock_sell_count</code></td>
+<td><code>stock_buy_volume</code></td>
+<td><code>stock_sell_volume</code></td>
+</tr>
+<tr>
+<td>Call warrants</td>
+<td><code>bull_buy_count</code></td>
+<td><code>bull_sell_count</code></td>
+<td><code>bull_buy_volume</code></td>
+<td><code>bull_sell_volume</code></td>
+</tr>
+<tr>
+<td>Put warrants</td>
+<td><code>bear_buy_count</code></td>
+<td><code>bear_sell_count</code></td>
+<td><code>bear_buy_volume</code></td>
+<td><code>bear_sell_volume</code></td>
+</tr>
+<tr>
+<td>Taiwan Innovation Board (TIB)</td>
+<td><code>tib_buy_count</code></td>
+<td><code>tib_sell_count</code></td>
+<td><code>tib_buy_volume</code></td>
+<td><code>tib_sell_volume</code></td>
+</tr>
+</tbody>
+</table>
+<p>Use the unprefixed keys for market totals because the market also includes other securities. These totals cannot tell you how much liquidity is resting at a particular price for one stock.</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@api</span><span class="o">.</span><span class="n">on_quote_idx_v1</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">on_index</span><span class="p">(</span><span class="n">quote</span><span class="p">:</span> <span class="n">sj</span><span class="o">.</span><span class="n">QuoteIdxV1</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">quote</span><span class="o">.</span><span class="n">code</span> <span class="o">==</span> <span class="s2">&quot;IX0001&quot;</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">quote</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="n">quote</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">&quot;buy_count&quot;</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;sell_count&quot;</span><span class="p">],</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">&quot;buy_volume&quot;</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;sell_volume&quot;</span><span class="p">],</span>
+        <span class="p">)</span>
+
+<span class="n">taiex</span> <span class="o">=</span> <span class="n">sj</span><span class="o">.</span><span class="n">BaseContract</span><span class="p">(</span><span class="n">sj</span><span class="o">.</span><span class="n">SecurityType</span><span class="o">.</span><span class="n">Index</span><span class="p">,</span> <span class="n">sj</span><span class="o">.</span><span class="n">Exchange</span><span class="o">.</span><span class="n">TSE</span><span class="p">,</span> <span class="s2">&quot;IX0001&quot;</span><span class="p">)</span>
+<span class="n">api</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="n">taiex</span><span class="p">,</span> <span class="n">quote_type</span><span class="o">=</span><span class="n">sj</span><span class="o">.</span><span class="n">QuoteType</span><span class="o">.</span><span class="n">Quote</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><strong>Python</strong> returns all 24 keys in both <code>to_dict()</code> and <code>to_dict(raw=True)</code>. Each value is an <code>Optional[int]</code>. A missing statistic yields <code>None</code>, while a reported zero remains <code>0</code>. Use <code>data["buy_count"]</code> as <code>QuoteIdxV1</code> has no <code>quote.buy_count</code> attribute.</li>
+<li><strong>CLI and HTTP SSE</strong> use <code>BuyCount</code>, <code>SellCount</code>, <code>BuyVolume</code> and <code>SellVolume</code>. Category keys add the prefix <code>Fund</code>, <code>Stock</code>, <code>Bull</code>, <code>Bear</code> or <code>TIB</code>, as in <code>StockBuyCount</code> and <code>TIBSellVolume</code>. Unavailable keys are omitted.</li>
+</ul>
 <h2 id="callback">Callback (Python only)<a class="headerlink" href="#callback" title="Permanent link">&para;</a></h2>
 <p>By default, real-time quotes are displayed via <code>print</code>, showing only a summary of fields. You can modify the callback function to obtain the full field content and connect it to other applications (quote management, touch orders, etc.). Avoid doing computation inside the function.</p>
 <h3 id="quote_1">Quote<a class="headerlink" href="#quote_1" title="Permanent link">&para;</a></h3>

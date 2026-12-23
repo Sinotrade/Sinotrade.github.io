@@ -307,6 +307,33 @@ estimate_amount_sum (Decimal)            estimated closing total turnover (NTD)ï
 
 - Fields marked "broad-market only" are present only for broad-market indices such as the TAIEX; a regular index (e.g. `EMP88`) carries only the standard fields above, with the rest as `None`.
 
+### Cumulative market orders (IX0001)
+
+Subscribe to the TAIEX (`IX0001`) and call `quote.to_dict()` in the callback. The 24 keys below give cumulative order counts and volumes for the trading day up to the quote time. Volumes use trading units (usually lots). For executed trades, use `count_sum` and `vol_sum`.
+
+| Scope | Buy orders | Sell orders | Buy volume | Sell volume | | --- | --- | --- | --- | --- | | Entire market | `buy_count` | `sell_count` | `buy_volume` | `sell_volume` | | Funds (including ETFs) | `fund_buy_count` | `fund_sell_count` | `fund_buy_volume` | `fund_sell_volume` | | Stocks (excluding TIB) | `stock_buy_count` | `stock_sell_count` | `stock_buy_volume` | `stock_sell_volume` | | Call warrants | `bull_buy_count` | `bull_sell_count` | `bull_buy_volume` | `bull_sell_volume` | | Put warrants | `bear_buy_count` | `bear_sell_count` | `bear_buy_volume` | `bear_sell_volume` | | Taiwan Innovation Board (TIB) | `tib_buy_count` | `tib_sell_count` | `tib_buy_volume` | `tib_sell_volume` |
+
+Use the unprefixed keys for market totals because the market also includes other securities. These totals cannot tell you how much liquidity is resting at a particular price for one stock.
+
+```
+@api.on_quote_idx_v1()
+def on_index(quote: sj.QuoteIdxV1):
+    if quote.code == "IX0001":
+        data = quote.to_dict()
+        print(
+            quote.datetime,
+            data["buy_count"], data["sell_count"],
+            data["buy_volume"], data["sell_volume"],
+        )
+
+taiex = sj.BaseContract(sj.SecurityType.Index, sj.Exchange.TSE, "IX0001")
+api.subscribe(taiex, quote_type=sj.QuoteType.Quote)
+
+```
+
+- **Python** returns all 24 keys in both `to_dict()` and `to_dict(raw=True)`. Each value is an `Optional[int]`. A missing statistic yields `None`, while a reported zero remains `0`. Use `data["buy_count"]` as `QuoteIdxV1` has no `quote.buy_count` attribute.
+- **CLI and HTTP SSE** use `BuyCount`, `SellCount`, `BuyVolume` and `SellVolume`. Category keys add the prefix `Fund`, `Stock`, `Bull`, `Bear` or `TIB`, as in `StockBuyCount` and `TIBSellVolume`. Unavailable keys are omitted.
+
 ## Callback (Python only)
 
 By default, real-time quotes are displayed via `print`, showing only a summary of fields. You can modify the callback function to obtain the full field content and connect it to other applications (quote management, touch orders, etc.). Avoid doing computation inside the function.

@@ -307,6 +307,33 @@ estimate_amount_sum (Decimal)            預估收盤總額 (NTD)｜僅大盤
 
 - 標記「僅大盤」的欄位僅發行量加權股價指數等大盤指數才有；一般指數（如 `EMP88`）僅有前段標準欄位，其餘為 `None`。
 
+### 大盤累計委託統計（IX0001）
+
+訂閱加權指數 `IX0001` 後，在回呼中用 `quote.to_dict()` 讀取下表的 24 個鍵。每個值代表當日截至行情時間的累計委託。筆數以筆計，數量以交易單位計（通常為張）。查詢成交筆數與成交量請用 `count_sum` 和 `vol_sum`。
+
+| 統計範圍 | 委買筆數 | 委賣筆數 | 委買數量 | 委賣數量 | | --- | --- | --- | --- | --- | | 整體市場 | `buy_count` | `sell_count` | `buy_volume` | `sell_volume` | | 基金類（含 ETF） | `fund_buy_count` | `fund_sell_count` | `fund_buy_volume` | `fund_sell_volume` | | 一般股票（不含創新板） | `stock_buy_count` | `stock_sell_count` | `stock_buy_volume` | `stock_sell_volume` | | 認購權證 | `bull_buy_count` | `bull_sell_count` | `bull_buy_volume` | `bull_sell_volume` | | 認售權證 | `bear_buy_count` | `bear_sell_count` | `bear_buy_volume` | `bear_sell_volume` | | 創新板 | `tib_buy_count` | `tib_sell_count` | `tib_buy_volume` | `tib_sell_volume` |
+
+整體市場還包含其他有價證券，請直接讀取無前綴的欄位。委託統計無法反映個股目前各價位的掛單量。
+
+```
+@api.on_quote_idx_v1()
+def on_index(quote: sj.QuoteIdxV1):
+    if quote.code == "IX0001":
+        data = quote.to_dict()
+        print(
+            quote.datetime,
+            data["buy_count"], data["sell_count"],
+            data["buy_volume"], data["sell_volume"],
+        )
+
+taiex = sj.BaseContract(sj.SecurityType.Index, sj.Exchange.TSE, "IX0001")
+api.subscribe(taiex, quote_type=sj.QuoteType.Quote)
+
+```
+
+- **Python** 的 `to_dict()` 和 `to_dict(raw=True)` 都會回傳這 24 個鍵，型別為 `Optional[int]`。未提供的值為 `None`，有回報的零值為 `0`。請用 `data["buy_count"]` 取值，`QuoteIdxV1` 沒有 `quote.buy_count` 屬性。
+- **CLI 與 HTTP SSE** 使用 `BuyCount`、`SellCount`、`BuyVolume`、`SellVolume`。分類欄位加上 `Fund`、`Stock`、`Bull`、`Bear` 或 `TIB`，例如 `StockBuyCount`、`TIBSellVolume`。缺值時會省略該鍵。
+
 ## Callback（僅 Python）
 
 預設狀況下我們將即時行情使用 `print` 的方式呈現，僅顯示部分摘要欄位。可根據個人需求修改 callback 函式以取得完整欄位內容，並串接其他應用（行情管理、觸價單等）。請避免在函式內進行運算。

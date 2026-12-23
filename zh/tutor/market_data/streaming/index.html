@@ -906,6 +906,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#index-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      大盤累計委託統計（IX0001）
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2064,6 +2073,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#index-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      大盤累計委託統計（IX0001）
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2412,6 +2430,81 @@ data:{
 <li>標記「僅大盤」的欄位僅發行量加權股價指數等大盤指數才有；一般指數（如 <code>EMP88</code>）僅有前段標準欄位，其餘為 <code>None</code>。</li>
 </ul>
 </div>
+<h3 id="index-orders">大盤累計委託統計（IX0001）<a class="headerlink" href="#index-orders" title="Permanent link">&para;</a></h3>
+<p>訂閱加權指數 <code>IX0001</code> 後，在回呼中用 <code>quote.to_dict()</code> 讀取下表的 24 個鍵。每個值代表當日截至行情時間的累計委託。筆數以筆計，數量以交易單位計（通常為張）。查詢成交筆數與成交量請用 <code>count_sum</code> 和 <code>vol_sum</code>。</p>
+<table>
+<thead>
+<tr>
+<th>統計範圍</th>
+<th>委買筆數</th>
+<th>委賣筆數</th>
+<th>委買數量</th>
+<th>委賣數量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整體市場</td>
+<td><code>buy_count</code></td>
+<td><code>sell_count</code></td>
+<td><code>buy_volume</code></td>
+<td><code>sell_volume</code></td>
+</tr>
+<tr>
+<td>基金類（含 ETF）</td>
+<td><code>fund_buy_count</code></td>
+<td><code>fund_sell_count</code></td>
+<td><code>fund_buy_volume</code></td>
+<td><code>fund_sell_volume</code></td>
+</tr>
+<tr>
+<td>一般股票（不含創新板）</td>
+<td><code>stock_buy_count</code></td>
+<td><code>stock_sell_count</code></td>
+<td><code>stock_buy_volume</code></td>
+<td><code>stock_sell_volume</code></td>
+</tr>
+<tr>
+<td>認購權證</td>
+<td><code>bull_buy_count</code></td>
+<td><code>bull_sell_count</code></td>
+<td><code>bull_buy_volume</code></td>
+<td><code>bull_sell_volume</code></td>
+</tr>
+<tr>
+<td>認售權證</td>
+<td><code>bear_buy_count</code></td>
+<td><code>bear_sell_count</code></td>
+<td><code>bear_buy_volume</code></td>
+<td><code>bear_sell_volume</code></td>
+</tr>
+<tr>
+<td>創新板</td>
+<td><code>tib_buy_count</code></td>
+<td><code>tib_sell_count</code></td>
+<td><code>tib_buy_volume</code></td>
+<td><code>tib_sell_volume</code></td>
+</tr>
+</tbody>
+</table>
+<p>整體市場還包含其他有價證券，請直接讀取無前綴的欄位。委託統計無法反映個股目前各價位的掛單量。</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@api</span><span class="o">.</span><span class="n">on_quote_idx_v1</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">on_index</span><span class="p">(</span><span class="n">quote</span><span class="p">:</span> <span class="n">sj</span><span class="o">.</span><span class="n">QuoteIdxV1</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">quote</span><span class="o">.</span><span class="n">code</span> <span class="o">==</span> <span class="s2">&quot;IX0001&quot;</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">quote</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="n">quote</span><span class="o">.</span><span class="n">datetime</span><span class="p">,</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">&quot;buy_count&quot;</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;sell_count&quot;</span><span class="p">],</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">&quot;buy_volume&quot;</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;sell_volume&quot;</span><span class="p">],</span>
+        <span class="p">)</span>
+
+<span class="n">taiex</span> <span class="o">=</span> <span class="n">sj</span><span class="o">.</span><span class="n">BaseContract</span><span class="p">(</span><span class="n">sj</span><span class="o">.</span><span class="n">SecurityType</span><span class="o">.</span><span class="n">Index</span><span class="p">,</span> <span class="n">sj</span><span class="o">.</span><span class="n">Exchange</span><span class="o">.</span><span class="n">TSE</span><span class="p">,</span> <span class="s2">&quot;IX0001&quot;</span><span class="p">)</span>
+<span class="n">api</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="n">taiex</span><span class="p">,</span> <span class="n">quote_type</span><span class="o">=</span><span class="n">sj</span><span class="o">.</span><span class="n">QuoteType</span><span class="o">.</span><span class="n">Quote</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><strong>Python</strong> 的 <code>to_dict()</code> 和 <code>to_dict(raw=True)</code> 都會回傳這 24 個鍵，型別為 <code>Optional[int]</code>。未提供的值為 <code>None</code>，有回報的零值為 <code>0</code>。請用 <code>data["buy_count"]</code> 取值，<code>QuoteIdxV1</code> 沒有 <code>quote.buy_count</code> 屬性。</li>
+<li><strong>CLI 與 HTTP SSE</strong> 使用 <code>BuyCount</code>、<code>SellCount</code>、<code>BuyVolume</code>、<code>SellVolume</code>。分類欄位加上 <code>Fund</code>、<code>Stock</code>、<code>Bull</code>、<code>Bear</code> 或 <code>TIB</code>，例如 <code>StockBuyCount</code>、<code>TIBSellVolume</code>。缺值時會省略該鍵。</li>
+</ul>
 <h2 id="callback">Callback（僅 Python）<a class="headerlink" href="#callback" title="Permanent link">&para;</a></h2>
 <p>預設狀況下我們將即時行情使用 <code>print</code> 的方式呈現，僅顯示部分摘要欄位。可根據個人需求修改 callback 函式以取得完整欄位內容，並串接其他應用（行情管理、觸價單等）。請避免在函式內進行運算。</p>
 <h3 id="quote_1">Quote<a class="headerlink" href="#quote_1" title="Permanent link">&para;</a></h3>
